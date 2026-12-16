@@ -1,0 +1,7 @@
+# Datos de la usuaria (se crean al guardar el formulario)
+docs/formulario.json
+docs/formulario*.json
+
+# Archivos del sistema
+.directory
+*.tmp
