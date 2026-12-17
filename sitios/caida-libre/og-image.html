@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!--
+  MINIATURA PARA WHATSAPP / REDES (1200x630). La convierte en og-image.png: bash scripts/og-image.sh sitios/<slug>
+  Rellenar: DISENO (el mismo de la página), NOMBRE_MODULO (ej. «Biología»), TITULO, FRASE (corta) y EMOJI.
+  Los colores y la escena salen solos del diseño, igual que la portada. No dejar marcadores sin rellenar.
+-->
+<html lang="es" data-diseno="fisica">
+<head>
+<meta charset="utf-8">
+<title>Miniatura</title>
+<style>
+/* ---- PALETA naturales ---- */
+html[data-diseno="naturales"]{
+  --portada-fondo:linear-gradient(180deg,#ffe066 0%,#fff1a8 55%,#fff8d8 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Cg stroke='%23ffc928' stroke-width='10' stroke-linecap='round'%3E%3Cpath d='M1030 20v30M1030 190v30M930 120h30M1100 120h30M960 50l20 20M1080 170l20 20M960 190l20-20M1080 70l20-20'/%3E%3C/g%3E %3Ccircle cx='1030' cy='120' r='62' fill='%23ffcf33'/%3E %3Cpath d='M0 430 Q250 350 520 420 T1200 400 V600 H0Z' fill='%23a6dc7c'/%3E %3Cpath d='M0 500 Q320 430 650 500 T1200 480 V600 H0Z' fill='%236cbf4f'/%3E %3Cpath d='M0 560 Q400 520 800 560 T1200 550 V600 H0Z' fill='%234a9e3a'/%3E %3Cg fill='%23fff'%3E%3Ccircle cx='160' cy='520' r='9'/%3E%3Ccircle cx='380' cy='545' r='9'/%3E%3Ccircle cx='930' cy='530' r='9'/%3E%3Ccircle cx='1090' cy='555' r='9'/%3E%3C/g%3E %3Cg fill='%23ff7aa8'%3E%3Ccircle cx='160' cy='520' r='4'/%3E%3Ccircle cx='380' cy='545' r='4'/%3E%3Ccircle cx='930' cy='530' r='4'/%3E%3Ccircle cx='1090' cy='555' r='4'/%3E%3C/g%3E %3Cg fill='%232f7d32'%3E%3Cpath d='M250 470c-30-60 10-110 0-150 40 40 50 100 0 150z'/%3E%3Cpath d='M820 470c40-50 10-110 30-140 20 50 10 110-30 140z'/%3E%3C/g%3E %3C/svg%3E");
+  --portada-texto:#24340f;
+  --portada-btn:#2f7d32;
+  --portada-btn-texto:#ffffff;
+  --c-primario:#7bd45f;
+  --c-acento:#ffd447;
+}
+/* ---- PALETA salud ---- */
+html[data-diseno="salud"]{
+  --portada-fondo:linear-gradient(180deg,#ff8f7e 0%,#ffb9a8 55%,#ffe1d8 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Cg fill='%23ffffff' opacity='.55'%3E%3Cpath d='M120 90h20v-20h20v20h20v20h-20v20h-20v-20h-20z'/%3E%3Cpath d='M1040 160h24v-24h24v24h24v24h-24v24h-24v-24h-24z'/%3E%3Cpath d='M960 60h14v-14h14v14h14v14h-14v14h-14v-14h-14z'/%3E%3C/g%3E %3Cpath d='M1010 330c-40-40-110 0-70 60l70 70 70-70c40-60-30-100-70-60z' fill='%23ff5a6e' opacity='.85'/%3E %3Cpath d='M0 470 Q300 400 600 470 T1200 450 V600 H0Z' fill='%239ff0d6'/%3E %3Cpath d='M0 530 Q300 480 600 530 T1200 515 V600 H0Z' fill='%235fd3b0'/%3E %3Cpath d='M60 500h120l30-50 40 100 30-70 20 20h140' fill='none' stroke='%23ffffff' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/%3E %3C/svg%3E");
+  --portada-texto:#4a1714;
+  --portada-btn:#c2413a;
+  --portada-btn-texto:#ffffff;
+  --c-primario:#ff8a7a;
+  --c-acento:#6ee7c5;
+}
+/* ---- PALETA fisica ---- */
+html[data-diseno="fisica"]{
+  --portada-fondo:linear-gradient(180deg,#0c0830 0%,#22125e 60%,#3a1a86 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Cg fill='%23ffffff'%3E%3Ccircle cx='90' cy='70' r='2'/%3E%3Ccircle cx='240' cy='150' r='1.5'/%3E%3Ccircle cx='420' cy='60' r='2'/%3E%3Ccircle cx='610' cy='120' r='1.5'/%3E%3Ccircle cx='760' cy='40' r='2'/%3E%3Ccircle cx='880' cy='200' r='1.5'/%3E%3Ccircle cx='1150' cy='90' r='2'/%3E%3Ccircle cx='330' cy='260' r='1.5'/%3E%3Ccircle cx='60' cy='300' r='2'/%3E%3Ccircle cx='1120' cy='300' r='1.5'/%3E%3C/g%3E %3Cg fill='none' stroke='%23a78bfa' stroke-width='4' opacity='.8'%3E%3Cellipse cx='1000' cy='190' rx='130' ry='46'/%3E%3Cellipse cx='1000' cy='190' rx='130' ry='46' transform='rotate(60 1000 190)'/%3E%3Cellipse cx='1000' cy='190' rx='130' ry='46' transform='rotate(-60 1000 190)'/%3E%3C/g%3E %3Ccircle cx='1000' cy='190' r='20' fill='%2322d3ee'/%3E%3Ccircle cx='1130' cy='190' r='9' fill='%23f0abfc'/%3E %3Cpath d='M0 500 Q200 440 420 500 T840 480 T1200 490 V600 H0Z' fill='%231b0f4a'/%3E %3Cpath d='M0 545 Q300 510 600 545 T1200 535 V600 H0Z' fill='%23120a33'/%3E %3Cpath d='M80 560 Q130 470 180 560 T280 560 T380 560' fill='none' stroke='%2322d3ee' stroke-width='5' opacity='.8'/%3E %3C/svg%3E");
+  --portada-texto:#ffffff;
+  --portada-btn:#22d3ee;
+  --portada-btn-texto:#0b0a24;
+  --c-primario:#a78bfa;
+  --c-acento:#22d3ee;
+}
+/* ---- PALETA matematicas ---- */
+html[data-diseno="matematicas"]{
+  --portada-fondo:linear-gradient(180deg,#eef1f6 0%,#dde2ea 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Cdefs%3E%3Cpattern id='c' width='40' height='40' patternUnits='userSpaceOnUse'%3E%3Cpath d='M40 0H0V40' fill='none' stroke='%23b9c2d3' stroke-width='1'/%3E%3C/pattern%3E%3C/defs%3E %3Crect width='1200' height='600' fill='url(%23c)'/%3E %3Cpath d='M930 330 L1060 110 L1170 330Z' fill='none' stroke='%231e3a6e' stroke-width='8' stroke-linejoin='round'/%3E %3Ccircle cx='160' cy='150' r='70' fill='none' stroke='%232f5aa8' stroke-width='8'/%3E %3Cpath d='M160 150 L230 150' stroke='%232f5aa8' stroke-width='6'/%3E %3Cg fill='%231e3a6e' font-family='serif' font-weight='bold'%3E%3Ctext x='980' y='470' font-size='120'%3Eπ%3C/text%3E%3Ctext x='120' y='470' font-size='90'%3E+%3C/text%3E%3Ctext x='240' y='520' font-size='70'%3E=%3C/text%3E%3C/g%3E %3Crect x='0' y='540' width='1200' height='60' fill='%231e3a6e'/%3E %3C/svg%3E");
+  --portada-texto:#13234d;
+  --portada-btn:#1e3a6e;
+  --portada-btn-texto:#ffffff;
+  --c-primario:#7aa2ff;
+  --c-acento:#ffd166;
+}
+/* ---- PALETA sociales ---- */
+html[data-diseno="sociales"]{
+  --portada-fondo:linear-gradient(180deg,#f9e9bf 0%,#f1d796 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Cg transform='translate(1030 150)'%3E%3Ccircle r='70' fill='none' stroke='%231f5f99' stroke-width='6'/%3E%3Cpath d='M0 -90 L14 0 L0 90 L-14 0Z' fill='%23d1495b'/%3E%3Cpath d='M-90 0 L0 -14 L90 0 L0 14Z' fill='%231f5f99'/%3E%3Ccircle r='8' fill='%23fff'/%3E%3C/g%3E %3Cpath d='M120 440 Q220 360 330 430 Q300 460 120 440Z' fill='%23c9a14a'/%3E%3Cpath d='M230 400v-70' stroke='%235b3a1a' stroke-width='6'/%3E%3Cpath d='M230 335c-40-10-60 10-70 25 30-10 50-10 70-25zM230 335c40-10 60 10 70 25-30-10-50-10-70-25z' fill='%233f8f4f'/%3E %3Cpath d='M0 450 Q150 420 300 450 T600 450 T900 450 T1200 450 V600 H0Z' fill='%234fa3d9'/%3E %3Cpath d='M0 500 Q150 470 300 500 T600 500 T900 500 T1200 500 V600 H0Z' fill='%232b7bbf'/%3E %3Cpath d='M0 550 Q150 525 300 550 T600 550 T900 550 T1200 550 V600 H0Z' fill='%231f5f99'/%3E %3C/svg%3E");
+  --portada-texto:#3a2a10;
+  --portada-btn:#1f5f99;
+  --portada-btn-texto:#ffffff;
+  --c-primario:#4fb3e8;
+  --c-acento:#f4c66a;
+}
+/* ---- PALETA biologia ---- */
+html[data-diseno="biologia"]{
+  --portada-fondo:linear-gradient(180deg,#d9f7c8 0%,#bff0d0 55%,#e6fbf0 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Cg transform='translate(930 170)'%3E %3Cellipse rx='105' ry='80' fill='%23c8f2b8' stroke='%232f8a4a' stroke-width='7'/%3E %3Ccircle cx='-10' cy='5' r='30' fill='%237a5bd6' opacity='.85'/%3E%3Ccircle cx='-14' cy='0' r='10' fill='%233d2a8a'/%3E %3Cellipse cx='50' cy='-30' rx='22' ry='10' fill='%23ff9f5a'/%3E%3Cellipse cx='55' cy='35' rx='20' ry='9' fill='%23ff9f5a'/%3E %3Ccircle cx='-60' cy='-30' r='7' fill='%232f8a4a'/%3E%3Ccircle cx='-55' cy='40' r='6' fill='%232f8a4a'/%3E%3C/g%3E %3Cg fill='none' stroke-width='7' stroke-linecap='round' opacity='.2'%3E %3Cpath d='M230 40 C290 90 170 140 230 190 S170 290 230 340' stroke='%232f8a4a'/%3E %3Cpath d='M230 40 C170 90 290 140 230 190 S290 290 230 340' stroke='%231fb59a'/%3E%3C/g%3E %3Cg stroke='%237fbf8f' stroke-width='5' opacity='.2'%3E%3Cpath d='M215 65h30M202 115h56M215 165h30M202 215h56M215 265h30M202 315h56'/%3E%3C/g%3E %3Cpath d='M0 450 Q300 380 600 450 T1200 430 V600 H0Z' fill='%239ee6b0'/%3E %3Cpath d='M0 520 Q320 460 650 520 T1200 500 V600 H0Z' fill='%235cc67e'/%3E %3Cpath d='M0 565 Q400 530 800 565 T1200 555 V600 H0Z' fill='%232f8a4a'/%3E %3Cg fill='%232f8a4a'%3E%3Cpath d='M300 480c-40-50-10-110 30-130 10 50 10 100-30 130z'/%3E%3Cpath d='M860 470c50-40 100-30 120-10-40 20-80 30-120 10z'/%3E%3C/g%3E %3Cpath d='M330 350 L300 480' stroke='%231d5e31' stroke-width='4'/%3E %3C/svg%3E");
+  --portada-texto:#123d24;
+  --portada-btn:#2f8a4a;
+  --portada-btn-texto:#ffffff;
+  --c-primario:#6fd391;
+  --c-acento:#ffd166;
+}
+/* ---- PALETA espanol ---- */
+html[data-diseno="espanol"]{
+  --portada-fondo:linear-gradient(180deg,#fffaf0 0%,#fdf3dc 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Cg stroke='%23a9c3e8' stroke-width='2'%3E%3Cpath d='M0 60H1200M0 110H1200M0 160H1200M0 210H1200M0 260H1200M0 310H1200M0 360H1200M0 410H1200M0 460H1200'/%3E%3C/g%3E %3Cpath d='M110 0V600' stroke='%23e0566b' stroke-width='4'/%3E %3Cg font-family='Georgia,serif' font-weight='bold' fill='%231e3f8a' opacity='.18'%3E %3Ctext x='150' y='200' font-size='110'%3EAa%3C/text%3E%3Ctext x='190' y='330' font-size='90' fill='%23e0566b'%3E%C3%B1%3C/text%3E %3Ctext x='900' y='190' font-size='100'%3E%C2%BF%3F%3C/text%3E%3Ctext x='1020' y='300' font-size='80' fill='%23e0566b'%3E%C2%A1%21%3C/text%3E%3C/g%3E %3Cg transform='translate(900 440) scale(.8)'%3E %3Cpath d='M-230 40 Q-120 -10 0 30 Q120 -10 230 40 V100 Q120 60 0 100 Q-120 60 -230 100Z' fill='%23ffffff' stroke='%231e3f8a' stroke-width='6'/%3E %3Cpath d='M0 30V100' stroke='%231e3f8a' stroke-width='5'/%3E %3Cg fill='none' stroke='%23a9c3e8' stroke-width='4'%3E%3Cpath d='M-190 55 Q-110 30 -30 52M-190 75 Q-110 50 -30 72M30 52 Q110 30 190 55M30 72 Q110 50 190 75'/%3E%3C/g%3E%3C/g%3E %3Cg transform='translate(1090 470) rotate(25) scale(.7)'%3E%3Crect x='-12' y='-110' width='24' height='170' rx='6' fill='%231e3f8a'/%3E%3Cpath d='M-12 60 L0 95 L12 60Z' fill='%23e9c46a'/%3E%3Crect x='-12' y='-110' width='24' height='26' fill='%23e0566b'/%3E%3C/g%3E %3Crect x='0' y='560' width='1200' height='40' fill='%231e3f8a'/%3E %3C/svg%3E");
+  --portada-texto:#14275c;
+  --portada-btn:#1e3f8a;
+  --portada-btn-texto:#ffffff;
+  --c-primario:#8fb0ff;
+  --c-acento:#ff8a9b;
+}
+/* ---- PALETA historia ---- */
+html[data-diseno="historia"]{
+  --portada-fondo:linear-gradient(180deg,#f6e8c6 0%,#e9d4a3 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Ccircle cx='1040' cy='130' r='60' fill='%23e9b872' opacity='.8'/%3E %3Cpath d='M760 520 L900 300 L1040 520Z' fill='%239c3a4a' opacity='.55'/%3E%3Cpath d='M920 520 L1030 350 L1140 520Z' fill='%237a1f33' opacity='.7'/%3E %3Cg fill='%237a1f33'%3E%3Crect x='80' y='300' width='300' height='26'/%3E%3Crect x='70' y='280' width='320' height='22'/%3E%3Cpath d='M60 280 L230 210 L400 280Z'/%3E %3Crect x='100' y='330' width='34' height='190'/%3E%3Crect x='170' y='330' width='34' height='190'/%3E%3Crect x='240' y='330' width='34' height='190'/%3E%3Crect x='310' y='330' width='34' height='190'/%3E%3C/g%3E %3Cpath d='M0 520 H1200 V600 H0Z' fill='%235c1626'/%3E %3Cpath d='M0 520 Q300 505 600 520 T1200 515' fill='none' stroke='%23b8865b' stroke-width='4'/%3E %3C/svg%3E");
+  --portada-texto:#4a1020;
+  --portada-btn:#7a1f33;
+  --portada-btn-texto:#ffffff;
+  --c-primario:#d4806b;
+  --c-acento:#f1c27d;
+}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Noto Sans",sans-serif;color:var(--portada-texto);
+  background:var(--portada-escena) center bottom/cover no-repeat,var(--portada-fondo)}
+.caja{position:absolute;inset:0;display:grid;grid-template-columns:1fr 330px;align-items:center;gap:30px;padding:60px 70px 140px}
+.modulo{display:inline-block;font-weight:800;font-size:26px;letter-spacing:.06em;text-transform:uppercase;padding:10px 22px;border-radius:999px;
+  background:var(--portada-btn);color:var(--portada-btn-texto)}
+h1{font-size:76px;line-height:1.03;margin:26px 0 18px;font-weight:900;text-shadow:0 2px 0 #ffffff33}
+p{font-size:34px;line-height:1.25;margin:0;font-weight:600;opacity:.9}
+.emoji{font-size:250px;line-height:1;text-align:center;filter:drop-shadow(0 14px 30px #0006)}
+</style>
+</head>
+<body>
+<div class="caja">
+  <div>
+    <span class="modulo">Física</span>
+    <h1>Caída libre</h1>
+    <p>¿Por qué todo cae igual sin aire? Fórmulas, simulador y retos</p>
+  </div>
+  <div class="emoji" aria-hidden="true">🍎</div>
+</div>
+</body>
+</html>

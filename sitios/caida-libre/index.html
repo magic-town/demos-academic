@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<!--
+  PLANTILLA DE PÁGINA EDUCATIVA (versión juego: n + 4 láminas, estrellas, logros, juego final)
+  ─────────────────────────────
+  Cómo usarla (lo hace el agente, ver AGENTS.md):
+   1. Copiar este archivo a sitios/<slug>/index.html.
+   2. Reemplazar TODOS los marcadores (palabras en MAYÚSCULAS entre dobles llaves).
+      DISENO es uno de: biologia, espanol, salud, fisica, matematicas, sociales, historia
+      (naturales sigue funcionando para páginas antiguas).
+   3. Rellenar cada bloque entre <!- - CONTENIDO:INICIO x - -> y <!- - CONTENIDO:FIN x - ->
+      (repetir los elementos de ejemplo tantas veces como se indique).
+      La página tiene SIEMPRE n + 4 láminas: portada + n láminas de contenido + quiz + juego +
+      contraportada (n = «pantallas» del formulario, 2 a 12; sin formulario: 3).
+      De las n: 1 «diagrama» académico, al menos 1 «animacion» ffmpeg, y el resto del catálogo
+      sin repetir formato seguido (ver bloque «laminas» y scripts/reparto-pantallas.sh).
+   4. Ajustar los colores dentro del bloque PALETA del diseño elegido (buen contraste).
+   5. Comprobar con scripts/comprobar-laminas.sh y los pasos de AGENTS.md (paso 6).
+  Reglas: todo en español, sin librerías ni recursos externos, sin datos personales.
+  Este comentario se puede dejar o borrar.
+-->
+<html lang="es" data-diseno="fisica">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caída libre · Página educativa</title>
+<meta name="description" content="Aprende la física de la caída libre: gravedad, aceleración, fórmulas y velocidad terminal, con simulaciones, problemas y un juego.">
+<meta name="theme-color" content="#1b1f3b">
+
+<!-- Open Graph / WhatsApp / Twitter: SIEMPRE con URL absolutas https:// -->
+<link rel="canonical" href="https://caida-libre-4060.surge.sh/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Páginas educativas">
+<meta property="og:title" content="Caída libre">
+<meta property="og:description" content="Aprende la física de la caída libre: gravedad, aceleración, fórmulas y velocidad terminal, con simulaciones, problemas y un juego.">
+<meta property="og:url" content="https://caida-libre-4060.surge.sh/">
+<meta property="og:image" content="https://caida-libre-4060.surge.sh/og-image.png">
+<meta property="og:image:secure_url" content="https://caida-libre-4060.surge.sh/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Caída libre: portada de la página educativa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Caída libre">
+<meta name="twitter:description" content="Aprende la física de la caída libre: gravedad, aceleración, fórmulas y velocidad terminal, con simulaciones, problemas y un juego.">
+<meta name="twitter:image" content="https://caida-libre-4060.surge.sh/og-image.png">
+<meta name="twitter:image:alt" content="Caída libre: portada de la página educativa">
+<style>
+/* ============ BASE (común a todos los diseños) ============ */
+:root{
+  --radio:18px;--sombra:0 18px 40px -18px #000a;
+  --c-ok:#4ade80;--c-mal:#f87171;--c-superficie:#ffffff14;--c-borde:#ffffff2e;--c-texto:#f6f7ff;--c-texto-suave:#c9cce6;
+  --c-fondo:#1b1f3b;--c-fondo-2:#2b2f5b;--c-primario:#7c9cff;--c-acento:#ffd166;--c-patron:none;
+  --portada-fondo:linear-gradient(#1b1f3b,#2b2f5b);--portada-escena:none;--portada-texto:#fff;--portada-btn:#ffd166;--portada-btn-texto:#111;
+}
+/* ============ PALETAS (un bloque por diseño: cambia SOLO el del diseño elegido) ============ */
+/* ---- PALETA naturales ---- */
+html[data-diseno="naturales"]{
+  --portada-fondo:linear-gradient(180deg,#ffe066 0%,#fff1a8 55%,#fff8d8 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Cg stroke='%23ffc928' stroke-width='10' stroke-linecap='round'%3E%3Cpath d='M1030 20v30M1030 190v30M930 120h30M1100 120h30M960 50l20 20M1080 170l20 20M960 190l20-20M1080 70l20-20'/%3E%3C/g%3E %3Ccircle cx='1030' cy='120' r='62' fill='%23ffcf33'/%3E %3Cpath d='M0 430 Q250 350 520 420 T1200 400 V600 H0Z' fill='%23a6dc7c'/%3E %3Cpath d='M0 500 Q320 430 650 500 T1200 480 V600 H0Z' fill='%236cbf4f'/%3E %3Cpath d='M0 560 Q400 520 800 560 T1200 550 V600 H0Z' fill='%234a9e3a'/%3E %3Cg fill='%23fff'%3E%3Ccircle cx='160' cy='520' r='9'/%3E%3Ccircle cx='380' cy='545' r='9'/%3E%3Ccircle cx='930' cy='530' r='9'/%3E%3Ccircle cx='1090' cy='555' r='9'/%3E%3C/g%3E %3Cg fill='%23ff7aa8'%3E%3Ccircle cx='160' cy='520' r='4'/%3E%3Ccircle cx='380' cy='545' r='4'/%3E%3Ccircle cx='930' cy='530' r='4'/%3E%3Ccircle cx='1090' cy='555' r='4'/%3E%3C/g%3E %3Cg fill='%232f7d32'%3E%3Cpath d='M250 470c-30-60 10-110 0-150 40 40 50 100 0 150z'/%3E%3Cpath d='M820 470c40-50 10-110 30-140 20 50 10 110-30 140z'/%3E%3C/g%3E %3C/svg%3E");
+  --portada-texto:#24340f;
+  --portada-btn:#2f7d32;
+  --portada-btn-texto:#ffffff;
+  --c-primario:#7bd45f;
+  --c-acento:#ffd447;
+  --c-fondo:#0f2a1a;
+  --c-fondo-2:#1e4a2a;
+  --c-texto-suave:#d4e9cd;
+  --c-patron:none;
+}
+/* ---- PALETA salud ---- */
+html[data-diseno="salud"]{
+  --portada-fondo:linear-gradient(180deg,#ff8f7e 0%,#ffb9a8 55%,#ffe1d8 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Cg fill='%23ffffff' opacity='.55'%3E%3Cpath d='M120 90h20v-20h20v20h20v20h-20v20h-20v-20h-20z'/%3E%3Cpath d='M1040 160h24v-24h24v24h24v24h-24v24h-24v-24h-24z'/%3E%3Cpath d='M960 60h14v-14h14v14h14v14h-14v14h-14v-14h-14z'/%3E%3C/g%3E %3Cpath d='M1010 330c-40-40-110 0-70 60l70 70 70-70c40-60-30-100-70-60z' fill='%23ff5a6e' opacity='.85'/%3E %3Cpath d='M0 470 Q300 400 600 470 T1200 450 V600 H0Z' fill='%239ff0d6'/%3E %3Cpath d='M0 530 Q300 480 600 530 T1200 515 V600 H0Z' fill='%235fd3b0'/%3E %3Cpath d='M60 500h120l30-50 40 100 30-70 20 20h140' fill='none' stroke='%23ffffff' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/%3E %3C/svg%3E");
+  --portada-texto:#4a1714;
+  --portada-btn:#c2413a;
+  --portada-btn-texto:#ffffff;
+  --c-primario:#ff8a7a;
+  --c-acento:#6ee7c5;
+  --c-fondo:#2a1418;
+  --c-fondo-2:#4a2026;
+  --c-texto-suave:#f3d3cf;
+  --c-patron:none;
+}
+/* ---- PALETA fisica ---- */
+html[data-diseno="fisica"]{
+  --portada-fondo:linear-gradient(180deg,#0c0830 0%,#22125e 60%,#3a1a86 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Cg fill='%23ffffff'%3E%3Ccircle cx='90' cy='70' r='2'/%3E%3Ccircle cx='240' cy='150' r='1.5'/%3E%3Ccircle cx='420' cy='60' r='2'/%3E%3Ccircle cx='610' cy='120' r='1.5'/%3E%3Ccircle cx='760' cy='40' r='2'/%3E%3Ccircle cx='880' cy='200' r='1.5'/%3E%3Ccircle cx='1150' cy='90' r='2'/%3E%3Ccircle cx='330' cy='260' r='1.5'/%3E%3Ccircle cx='60' cy='300' r='2'/%3E%3Ccircle cx='1120' cy='300' r='1.5'/%3E%3C/g%3E %3Cg fill='none' stroke='%23a78bfa' stroke-width='4' opacity='.8'%3E%3Cellipse cx='1000' cy='190' rx='130' ry='46'/%3E%3Cellipse cx='1000' cy='190' rx='130' ry='46' transform='rotate(60 1000 190)'/%3E%3Cellipse cx='1000' cy='190' rx='130' ry='46' transform='rotate(-60 1000 190)'/%3E%3C/g%3E %3Ccircle cx='1000' cy='190' r='20' fill='%2322d3ee'/%3E%3Ccircle cx='1130' cy='190' r='9' fill='%23f0abfc'/%3E %3Cpath d='M0 500 Q200 440 420 500 T840 480 T1200 490 V600 H0Z' fill='%231b0f4a'/%3E %3Cpath d='M0 545 Q300 510 600 545 T1200 535 V600 H0Z' fill='%23120a33'/%3E %3Cpath d='M80 560 Q130 470 180 560 T280 560 T380 560' fill='none' stroke='%2322d3ee' stroke-width='5' opacity='.8'/%3E %3C/svg%3E");
+  --portada-texto:#ffffff;
+  --portada-btn:#22d3ee;
+  --portada-btn-texto:#0b0a24;
+  --c-primario:#a78bfa;
+  --c-acento:#22d3ee;
+  --c-fondo:#0b0a24;
+  --c-fondo-2:#1e1250;
+  --c-texto-suave:#cfc8f5;
+  --c-patron:none;
+}
+/* ---- PALETA matematicas ---- */
+html[data-diseno="matematicas"]{
+  --portada-fondo:linear-gradient(180deg,#eef1f6 0%,#dde2ea 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Cdefs%3E%3Cpattern id='c' width='40' height='40' patternUnits='userSpaceOnUse'%3E%3Cpath d='M40 0H0V40' fill='none' stroke='%23b9c2d3' stroke-width='1'/%3E%3C/pattern%3E%3C/defs%3E %3Crect width='1200' height='600' fill='url(%23c)'/%3E %3Cpath d='M930 330 L1060 110 L1170 330Z' fill='none' stroke='%231e3a6e' stroke-width='8' stroke-linejoin='round'/%3E %3Ccircle cx='160' cy='150' r='70' fill='none' stroke='%232f5aa8' stroke-width='8'/%3E %3Cpath d='M160 150 L230 150' stroke='%232f5aa8' stroke-width='6'/%3E %3Cg fill='%231e3a6e' font-family='serif' font-weight='bold'%3E%3Ctext x='980' y='470' font-size='120'%3Eπ%3C/text%3E%3Ctext x='120' y='470' font-size='90'%3E+%3C/text%3E%3Ctext x='240' y='520' font-size='70'%3E=%3C/text%3E%3C/g%3E %3Crect x='0' y='540' width='1200' height='60' fill='%231e3a6e'/%3E %3C/svg%3E");
+  --portada-texto:#13234d;
+  --portada-btn:#1e3a6e;
+  --portada-btn-texto:#ffffff;
+  --c-primario:#7aa2ff;
+  --c-acento:#ffd166;
+  --c-fondo:#0f1a33;
+  --c-fondo-2:#1e2f57;
+  --c-texto-suave:#cbd6ee;
+  --c-patron:linear-gradient(#ffffff0b 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#ffffff0b 1px,transparent 1px) 0 0/32px 32px;
+}
+/* ---- PALETA sociales ---- */
+html[data-diseno="sociales"]{
+  --portada-fondo:linear-gradient(180deg,#f9e9bf 0%,#f1d796 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Cg transform='translate(1030 150)'%3E%3Ccircle r='70' fill='none' stroke='%231f5f99' stroke-width='6'/%3E%3Cpath d='M0 -90 L14 0 L0 90 L-14 0Z' fill='%23d1495b'/%3E%3Cpath d='M-90 0 L0 -14 L90 0 L0 14Z' fill='%231f5f99'/%3E%3Ccircle r='8' fill='%23fff'/%3E%3C/g%3E %3Cpath d='M120 440 Q220 360 330 430 Q300 460 120 440Z' fill='%23c9a14a'/%3E%3Cpath d='M230 400v-70' stroke='%235b3a1a' stroke-width='6'/%3E%3Cpath d='M230 335c-40-10-60 10-70 25 30-10 50-10 70-25zM230 335c40-10 60 10 70 25-30-10-50-10-70-25z' fill='%233f8f4f'/%3E %3Cpath d='M0 450 Q150 420 300 450 T600 450 T900 450 T1200 450 V600 H0Z' fill='%234fa3d9'/%3E %3Cpath d='M0 500 Q150 470 300 500 T600 500 T900 500 T1200 500 V600 H0Z' fill='%232b7bbf'/%3E %3Cpath d='M0 550 Q150 525 300 550 T600 550 T900 550 T1200 550 V600 H0Z' fill='%231f5f99'/%3E %3C/svg%3E");
+  --portada-texto:#3a2a10;
+  --portada-btn:#1f5f99;
+  --portada-btn-texto:#ffffff;
+  --c-primario:#4fb3e8;
+  --c-acento:#f4c66a;
+  --c-fondo:#0c2338;
+  --c-fondo-2:#154a6b;
+  --c-texto-suave:#cfe3ef;
+  --c-patron:none;
+}
+/* ---- PALETA biologia ---- */
+html[data-diseno="biologia"]{
+  --portada-fondo:linear-gradient(180deg,#d9f7c8 0%,#bff0d0 55%,#e6fbf0 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Cg transform='translate(930 170)'%3E %3Cellipse rx='105' ry='80' fill='%23c8f2b8' stroke='%232f8a4a' stroke-width='7'/%3E %3Ccircle cx='-10' cy='5' r='30' fill='%237a5bd6' opacity='.85'/%3E%3Ccircle cx='-14' cy='0' r='10' fill='%233d2a8a'/%3E %3Cellipse cx='50' cy='-30' rx='22' ry='10' fill='%23ff9f5a'/%3E%3Cellipse cx='55' cy='35' rx='20' ry='9' fill='%23ff9f5a'/%3E %3Ccircle cx='-60' cy='-30' r='7' fill='%232f8a4a'/%3E%3Ccircle cx='-55' cy='40' r='6' fill='%232f8a4a'/%3E%3C/g%3E %3Cg fill='none' stroke-width='7' stroke-linecap='round'%3E %3Cpath d='M230 40 C290 90 170 140 230 190 S170 290 230 340' stroke='%232f8a4a'/%3E %3Cpath d='M230 40 C170 90 290 140 230 190 S290 290 230 340' stroke='%231fb59a'/%3E%3C/g%3E %3Cg stroke='%237fbf8f' stroke-width='5'%3E%3Cpath d='M215 65h30M202 115h56M215 165h30M202 215h56M215 265h30M202 315h56'/%3E%3C/g%3E %3Cpath d='M0 450 Q300 380 600 450 T1200 430 V600 H0Z' fill='%239ee6b0'/%3E %3Cpath d='M0 520 Q320 460 650 520 T1200 500 V600 H0Z' fill='%235cc67e'/%3E %3Cpath d='M0 565 Q400 530 800 565 T1200 555 V600 H0Z' fill='%232f8a4a'/%3E %3Cg fill='%232f8a4a'%3E%3Cpath d='M300 480c-40-50-10-110 30-130 10 50 10 100-30 130z'/%3E%3Cpath d='M860 470c50-40 100-30 120-10-40 20-80 30-120 10z'/%3E%3C/g%3E %3Cpath d='M330 350 L300 480' stroke='%231d5e31' stroke-width='4'/%3E %3C/svg%3E");
+  --portada-texto:#123d24;
+  --portada-btn:#2f8a4a;
+  --portada-btn-texto:#ffffff;
+  --c-primario:#6fd391;
+  --c-acento:#ffd166;
+  --c-fondo:#0d2a20;
+  --c-fondo-2:#17493a;
+  --c-texto-suave:#cdeedd;
+  --c-patron:none;
+}
+/* ---- PALETA espanol ---- */
+html[data-diseno="espanol"]{
+  --portada-fondo:linear-gradient(180deg,#fffaf0 0%,#fdf3dc 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Cg stroke='%23a9c3e8' stroke-width='2'%3E%3Cpath d='M0 60H1200M0 110H1200M0 160H1200M0 210H1200M0 260H1200M0 310H1200M0 360H1200M0 410H1200M0 460H1200'/%3E%3C/g%3E %3Cpath d='M110 0V600' stroke='%23e0566b' stroke-width='4'/%3E %3Cg font-family='Georgia,serif' font-weight='bold' fill='%231e3f8a'%3E %3Ctext x='150' y='200' font-size='110'%3EAa%3C/text%3E%3Ctext x='190' y='330' font-size='90' fill='%23e0566b'%3E%C3%B1%3C/text%3E %3Ctext x='900' y='190' font-size='100'%3E%C2%BF%3F%3C/text%3E%3Ctext x='1020' y='300' font-size='80' fill='%23e0566b'%3E%C2%A1%21%3C/text%3E%3C/g%3E %3Cg transform='translate(900 440) scale(.8)'%3E %3Cpath d='M-230 40 Q-120 -10 0 30 Q120 -10 230 40 V100 Q120 60 0 100 Q-120 60 -230 100Z' fill='%23ffffff' stroke='%231e3f8a' stroke-width='6'/%3E %3Cpath d='M0 30V100' stroke='%231e3f8a' stroke-width='5'/%3E %3Cg fill='none' stroke='%23a9c3e8' stroke-width='4'%3E%3Cpath d='M-190 55 Q-110 30 -30 52M-190 75 Q-110 50 -30 72M30 52 Q110 30 190 55M30 72 Q110 50 190 75'/%3E%3C/g%3E%3C/g%3E %3Cg transform='translate(1090 470) rotate(25) scale(.7)'%3E%3Crect x='-12' y='-110' width='24' height='170' rx='6' fill='%231e3f8a'/%3E%3Cpath d='M-12 60 L0 95 L12 60Z' fill='%23e9c46a'/%3E%3Crect x='-12' y='-110' width='24' height='26' fill='%23e0566b'/%3E%3C/g%3E %3Crect x='0' y='560' width='1200' height='40' fill='%231e3f8a'/%3E %3C/svg%3E");
+  --portada-texto:#14275c;
+  --portada-btn:#1e3f8a;
+  --portada-btn-texto:#ffffff;
+  --c-primario:#8fb0ff;
+  --c-acento:#ff8a9b;
+  --c-fondo:#101d42;
+  --c-fondo-2:#1e3370;
+  --c-texto-suave:#d3dcf3;
+  --c-patron:linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/100% 34px;
+}
+/* ---- PALETA historia ---- */
+html[data-diseno="historia"]{
+  --portada-fondo:linear-gradient(180deg,#f6e8c6 0%,#e9d4a3 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Ccircle cx='1040' cy='130' r='60' fill='%23e9b872' opacity='.8'/%3E %3Cpath d='M760 520 L900 300 L1040 520Z' fill='%239c3a4a' opacity='.55'/%3E%3Cpath d='M920 520 L1030 350 L1140 520Z' fill='%237a1f33' opacity='.7'/%3E %3Cg fill='%237a1f33'%3E%3Crect x='80' y='300' width='300' height='26'/%3E%3Crect x='70' y='280' width='320' height='22'/%3E%3Cpath d='M60 280 L230 210 L400 280Z'/%3E %3Crect x='100' y='330' width='34' height='190'/%3E%3Crect x='170' y='330' width='34' height='190'/%3E%3Crect x='240' y='330' width='34' height='190'/%3E%3Crect x='310' y='330' width='34' height='190'/%3E%3C/g%3E %3Cpath d='M0 520 H1200 V600 H0Z' fill='%235c1626'/%3E %3Cpath d='M0 520 Q300 505 600 520 T1200 515' fill='none' stroke='%23b8865b' stroke-width='4'/%3E %3C/svg%3E");
+  --portada-texto:#4a1020;
+  --portada-btn:#7a1f33;
+  --portada-btn-texto:#ffffff;
+  --c-primario:#d4806b;
+  --c-acento:#f1c27d;
+  --c-fondo:#2a0f16;
+  --c-fondo-2:#4a1a24;
+  --c-texto-suave:#ecd5cb;
+  --c-patron:none;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Noto Sans",sans-serif;
+  font-size:clamp(16px,.6vw + 13px,19px);line-height:1.55;color:var(--c-texto);-webkit-text-size-adjust:100%;overflow-x:hidden;
+  background:var(--c-patron),radial-gradient(1100px 600px at 85% -10%,color-mix(in srgb,var(--c-primario) 30%,transparent),transparent 65%),linear-gradient(160deg,var(--c-fondo),var(--c-fondo-2));
+  background-attachment:fixed;
+}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.1;margin:.2em 0}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;margin:.1em 0 .5em}
+h3{line-height:1.25}
+a{color:var(--c-acento)}
+img,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--c-acento);outline-offset:3px}
+.saltar{position:absolute;left:-999px;top:8px;z-index:100;background:#fff;color:#000;padding:8px 12px;border-radius:8px}
+.saltar:focus{left:8px}
+.solo-lectores{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.progreso{position:fixed;top:0;left:0;right:0;height:4px;z-index:25;background:#ffffff1a}
+.progreso span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c-primario),var(--c-acento));transition:width .3s}
+main{max-width:1100px;margin:0 auto;padding:64px clamp(14px,4vw,40px) 130px}
+
+/* Slides */
+.slide{min-height:calc(100vh - 194px);animation:entra .45s ease both}
+.slide[hidden]{display:none}
+.slide.desde-izq{animation-name:entra-izq}
+@keyframes entra{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes entra-izq{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes flota{50%{transform:translateY(-12px)}}
+@keyframes late{50%{transform:scale(1.06)}}
+@keyframes info-pop{from{transform:scale(.96);opacity:.4}}
+@keyframes tiembla{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop-estrella{from{transform:scale(0) rotate(-40deg);opacity:0}}
+.etiqueta{display:inline-block;font-size:.8em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c-acento);margin-bottom:.6em}
+.intro-texto{font-size:1.1em;color:var(--c-texto-suave);max-width:60ch}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;font:inherit;font-weight:800;border:0;border-radius:999px;padding:.75em 1.4em;min-height:48px;cursor:pointer;
+  background:linear-gradient(135deg,var(--c-primario),var(--c-acento));color:#111;text-decoration:none;box-shadow:var(--sombra);transition:transform .15s,filter .2s}
+.btn:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+.btn:disabled{opacity:.35;cursor:default;box-shadow:none}
+.btn-sec{background:var(--c-superficie);color:var(--c-texto);border:1px solid var(--c-borde);box-shadow:none;backdrop-filter:blur(4px)}
+.btn-grande{font-size:1.25em;padding:.9em 2em}
+.late{animation:late 2.4s ease-in-out infinite}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.pie{margin-top:2.5em;font-size:.8em;color:var(--c-texto-suave)}
+
+/* Barra de navegación inferior */
+.nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px clamp(10px,4vw,32px) calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,#0009 40%);
+}
+.nav[hidden]{display:none}
+.puntos{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.puntos button{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:#ffffff55;cursor:pointer}
+.puntos button.visitado{background:#ffffffaa}
+.puntos button[aria-current="step"]{background:var(--c-acento);transform:scale(1.25)}
+.contador{font-size:.85em;color:var(--c-texto-suave);text-align:center}
+@media(max-width:520px){.puntos{display:none}.contador{font-size:1em}.nav .btn{padding:.7em 1.1em}}
+.pista-deslizar{font-size:.8em;color:var(--c-texto-suave);margin-top:1.5em}
+
+/* ============ HUD: ESTRELLAS, RANGO, SONIDO ============ */
+.hud{position:fixed;top:12px;right:clamp(10px,3vw,24px);z-index:30;display:flex;gap:8px;align-items:center}
+.hud > *{background:#000a;border:1px solid var(--c-borde);border-radius:999px;padding:6px 12px;font-weight:800;font-size:.9em;color:#fff;backdrop-filter:blur(6px)}
+.hud-estrellas b{color:var(--c-acento)}
+.hud-estrellas.salta{animation:hud-salta .5s}
+@keyframes hud-salta{40%{transform:scale(1.3)}}
+.hud button{font:inherit;cursor:pointer;min-width:44px;min-height:36px}
+@media(max-width:420px){.hud-rango .txt{display:none}}
+.mas-estrella{position:fixed;z-index:40;pointer-events:none;font-weight:900;color:var(--c-acento);text-shadow:0 2px 6px #000;animation:mas-sube 1s ease-out forwards}
+@keyframes mas-sube{to{transform:translateY(-60px);opacity:0}}
+.toasts{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:40;display:grid;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast{background:linear-gradient(135deg,var(--c-acento),var(--c-primario));color:#111;font-weight:800;border-radius:16px;padding:12px 16px;box-shadow:var(--sombra);display:flex;gap:10px;align-items:center;animation:toast-entra .4s cubic-bezier(.2,1.5,.4,1),toast-sale .4s 3.2s forwards}
+.toast .grande{font-size:1.8em;line-height:1}
+@keyframes toast-entra{from{transform:translateY(-30px) scale(.8);opacity:0}}
+@keyframes toast-sale{to{transform:translateY(-20px);opacity:0}}
+.confeti{position:fixed;top:-20px;width:10px;height:14px;z-index:50;pointer-events:none;animation:confeti-cae linear forwards}
+@keyframes confeti-cae{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* ============ PORTADA (cada módulo tiene su propio fondo y escena) ============ */
+.portada{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.6em;color:var(--portada-texto);min-height:calc(100vh - 110px);padding-bottom:12vh}
+.portada::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--portada-escena) center bottom/cover no-repeat,var(--portada-fondo)}
+.portada h1{text-shadow:0 2px 0 #ffffff33}
+.portada .ilustracion{font-size:clamp(5rem,18vw,9rem);line-height:1;filter:drop-shadow(0 10px 24px #0005);animation:flota 5s ease-in-out infinite}
+.portada .subtitulo{font-size:1.2em;color:inherit;opacity:.88;max-width:40ch;margin:0 auto 1em;font-weight:500}
+.portada .mision{font-size:.95em;color:inherit;background:#ffffff55;border:1px solid #ffffff80;border-radius:999px;padding:.4em 1em;margin-top:.8em;backdrop-filter:blur(4px)}
+html[data-diseno="fisica"] .portada .mision{background:#ffffff14;border-color:#ffffff2e}
+.portada .pista-deslizar{color:inherit;opacity:.75}
+.portada .btn{background:var(--portada-btn);color:var(--portada-btn-texto)}
+
+/* ============ LÁMINA diagrama ============ */
+.diagrama{display:grid;gap:18px;margin-top:.6em}
+@media(min-width:900px){.diagrama{grid-template-columns:3fr 2fr;align-items:start}}
+.diagrama-lienzo{background:#0000002e;border:1px solid var(--c-borde);border-radius:var(--radio);padding:10px}
+.diagrama-lienzo svg{width:100%;height:auto;display:block}
+.punto-activo{cursor:pointer;transition:filter .2s}
+.punto-activo:focus{outline:none}
+.punto-activo:hover,.punto-activo:focus-visible{filter:drop-shadow(0 0 10px var(--c-acento))}
+.punto-activo:not(.visto){animation:brilla 2.4s ease-in-out infinite}
+@keyframes brilla{50%{filter:drop-shadow(0 0 8px var(--c-acento))}}
+.punto-activo .anillo{fill:none;stroke:var(--c-acento);stroke-width:3;opacity:0;transition:opacity .2s}
+.punto-activo.activo .anillo{opacity:1;animation:pulso 1.6s ease-in-out infinite}
+@keyframes pulso{50%{opacity:.35}}
+.diagrama-info{background:var(--c-superficie);border:1px solid var(--c-borde);border-radius:var(--radio);padding:18px}
+.diagrama-info h3{margin:0 0 .4em;color:var(--c-acento)}
+.diagrama-info p{margin:0}
+.diagrama-info.nuevo{animation:info-pop .35s}
+.diagrama-info .datos{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:.8em 0 0}
+.diagrama-info .datos li{background:#ffffff1f;border-radius:999px;padding:.25em .8em;font-size:.9em;font-weight:700}
+.diagrama-botones{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.diagrama-botones button{font:inherit;font-size:.9em;cursor:pointer;border-radius:999px;padding:.45em 1em;border:1px solid var(--c-borde);background:var(--c-superficie);color:var(--c-texto);min-height:40px}
+.diagrama-botones button.visto{border-color:var(--c-ok)}
+.diagrama-botones button[aria-pressed="true"]{background:var(--c-acento);color:#111}
+.diagrama-contador{color:var(--c-texto-suave);margin:.2em 0 .6em}
+.diagrama-contador b{color:var(--c-acento)}
+
+/* ============ LÁMINA animacion ============ */
+.fig-zona{display:grid;gap:18px;margin-top:1em}
+@media(min-width:900px){.fig-zona{grid-template-columns:3fr 2fr;align-items:start}}
+.fig-anim{margin:0;position:relative}
+.fig-anim img{width:100%;height:auto;display:block;border-radius:var(--radio);border:1px solid var(--c-borde);background:#0004}
+.fig-pausa{position:absolute;top:10px;right:10px;font:inherit;font-weight:800;font-size:.85em;border:0;border-radius:999px;padding:.4em .9em;background:#000b;color:#fff;cursor:pointer;min-height:36px}
+.fig-anim figcaption{color:var(--c-texto-suave);font-size:.92em;margin-top:.5em}
+.fig-claves{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.fig-claves li{background:var(--c-superficie);border-left:4px solid var(--c-acento);border-radius:12px;padding:12px 14px}
+.fig-claves b{display:block;color:var(--c-acento)}
+
+/* ============ LÁMINA giratorias ============ */
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:1.2em}
+.tarjeta-giro{perspective:1000px;min-height:250px;cursor:pointer;border-radius:var(--radio)}
+.giro-interior{position:relative;display:block;width:100%;height:100%;min-height:250px;transition:transform .6s;transform-style:preserve-3d}
+.tarjeta-giro.girada .giro-interior{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.4em;padding:18px;border-radius:var(--radio);backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--c-borde)}
+.frente{background:linear-gradient(160deg,#ffffff24,#ffffff0a)}
+.dorso{background:linear-gradient(160deg,var(--c-primario),var(--c-acento));color:#111;transform:rotateY(180deg);font-weight:600}
+.cara .icono{font-size:2.6rem;line-height:1}
+.cara .nombre{font-weight:800;font-size:1.15em}
+.cara p{margin:0}
+.tarjeta-giro.vista .frente{border-color:var(--c-ok)}
+.giro-contador{color:var(--c-texto-suave);margin-top:12px}
+.giro-contador b{color:var(--c-acento)}
+
+/* ============ LÁMINA app (celular Android) ============ */
+.app-zona{display:grid;gap:24px;margin-top:1em;justify-items:center}
+@media(min-width:860px){.app-zona{grid-template-columns:auto 1fr;align-items:center;justify-items:start}}
+.app-movil{width:min(100%,330px);height:600px;max-height:76vh;border-radius:38px;border:10px solid #111;background:#f5f6fa;color:#1d2030;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--sombra),0 0 0 2px #333}
+.app-estado{display:flex;justify-content:space-between;font-size:.75em;font-weight:700;padding:6px 18px;background:var(--c-fondo);color:#fff}
+.app-barra{display:flex;gap:8px;align-items:center;padding:12px 16px;background:var(--c-primario);color:#111;font-size:1.05em}
+.app-pantallas{flex:1;overflow:auto;padding:16px}
+.app-pantalla h3{margin:.1em 0 .5em;color:#1d2030}
+.app-pantalla p{margin:.4em 0}
+.app-btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:.7em 1em;background:var(--c-fondo);color:#fff;cursor:pointer;margin-top:.6em;min-height:44px}
+.app-tabs{display:flex;border-top:1px solid #0002;background:#fff}
+.app-tabs button{flex:1;font:inherit;font-size:.72em;font-weight:700;border:0;background:none;color:#555;padding:10px 4px;cursor:pointer;min-height:52px}
+.app-tabs button[aria-current="true"]{color:#111;box-shadow:inset 0 3px 0 var(--c-primario);background:#0000000a}
+.app-tabs button.visto::after{content:" ✓";color:#16a34a}
+.app-opciones{display:grid;gap:8px;margin:.6em 0}
+.app-opciones button{font:inherit;text-align:left;border:2px solid #0002;background:#fff;border-radius:12px;padding:.6em .8em;cursor:pointer;color:#1d2030;min-height:44px}
+.app-opciones button.correcta{border-color:#16a34a;background:#dcfce7}
+.app-opciones button.incorrecta{border-color:#dc2626;background:#fee2e2}
+.app-respuesta{background:#eef2ff;border-radius:12px;padding:.6em .8em;font-size:.92em}
+.app-movil input[type=range]{width:100%;accent-color:var(--c-fondo)}
+.app-movil output{font-weight:800;font-size:1.3em}
+.app-lado{max-width:52ch}
+.app-pista{color:var(--c-texto-suave);font-size:.92em}
+
+/* ============ LÁMINA estatica ============ */
+.estatica{display:grid;gap:22px;margin-top:1em}
+@media(min-width:900px){.estatica{grid-template-columns:2fr 3fr;align-items:start}}
+.estatica-dibujo{margin:0;background:#0000002e;border:1px solid var(--c-borde);border-radius:var(--radio);padding:12px}
+.estatica-dibujo svg{width:100%;height:auto;display:block}
+.estatica-dibujo figcaption{color:var(--c-texto-suave);font-size:.9em;text-align:center;margin-top:6px}
+.estatica-texto > p{margin:0 0 1em}
+@media(min-width:1100px){.estatica-texto > p{column-count:2;column-gap:28px}}
+.estatica-texto blockquote{margin:1em 0;padding:14px 18px;border-left:5px solid var(--c-acento);background:var(--c-superficie);border-radius:0 14px 14px 0;font-size:1.12em;font-weight:700}
+.estatica-lista{padding-left:1.2em}
+.estatica-lista li{margin:.35em 0}
+.estatica-lista li::marker{color:var(--c-acento)}
+
+/* ============ LÁMINA interactiva ============ */
+.libre{margin-top:1em}
+.ordenar{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:680px;counter-reset:paso}
+.ordenar li{display:flex;align-items:center;gap:8px;background:var(--c-superficie);border:2px solid var(--c-borde);border-radius:14px;padding:8px 10px;counter-increment:paso}
+.ordenar li::before{content:counter(paso);font-weight:900;color:var(--c-acento);min-width:1.4em;text-align:center}
+.ordenar li span{flex:1}
+.ordenar li button{font:inherit;font-weight:900;border:1px solid var(--c-borde);background:#ffffff14;color:var(--c-texto);border-radius:10px;min-width:40px;min-height:40px;cursor:pointer}
+.ordenar.bien li{border-color:var(--c-ok)}
+.ordenar-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
+.vf{display:grid;gap:12px;max-width:760px}
+.vf-item{background:var(--c-superficie);border:1px solid var(--c-borde);border-radius:14px;padding:12px 16px}
+.vf-item > p:first-child{margin:0 0 .5em;font-weight:700}
+.vf-item > div{display:flex;gap:10px;flex-wrap:wrap}
+.vf-item > div button{font:inherit;font-weight:800;border:2px solid var(--c-borde);background:#ffffff10;color:var(--c-texto);border-radius:999px;padding:.4em 1em;cursor:pointer;min-height:44px}
+.vf-item button.correcta{border-color:var(--c-ok);background:#4ade8033}
+.vf-item button.incorrecta{border-color:var(--c-mal);background:#f8717133}
+.vf-exp{margin:.6em 0 0;color:var(--c-texto-suave)}
+.barras{display:grid;gap:10px;max-width:760px}
+.barra{display:grid;grid-template-columns:minmax(90px,30%) 1fr;gap:10px;align-items:center}
+.barra b{display:block;width:calc(var(--v,50) * 1%);min-width:max-content;background:linear-gradient(90deg,var(--c-primario),var(--c-acento));color:#111;border-radius:999px;padding:.3em .8em;transform-origin:left;animation:barra-crece .9s ease both}
+.slide[hidden] .barra b{animation:none}
+@keyframes barra-crece{from{transform:scaleX(0)}}
+.libre input[type=range]{width:100%;max-width:520px;accent-color:var(--c-acento)}
+.libre output{font-weight:800;font-size:1.4em;color:var(--c-acento)}
+
+/* ============ LÁMINA datos ============ */
+.datos-clave{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:1.2em}
+.dato{background:linear-gradient(160deg,#ffffff1f,#ffffff08);border:1px solid var(--c-borde);border-radius:var(--radio);padding:20px;display:flex;flex-direction:column;gap:.3em}
+.dato .icono{font-size:2.2rem;line-height:1}
+.dato .numero{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;color:var(--c-acento)}
+.dato p{margin:0}
+.dato .comparacion{color:var(--c-texto-suave);font-size:.92em;margin-top:auto;padding-top:.4em}
+
+/* ============ LÁMINA paneles ============ */
+.paneles{display:grid;gap:10px;margin-top:1em;max-width:820px}
+.paneles details{background:var(--c-superficie);border:1px solid var(--c-borde);border-radius:14px;overflow:hidden}
+.paneles summary{cursor:pointer;padding:14px 18px;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.paneles summary::-webkit-details-marker{display:none}
+.paneles summary::after{content:"+";color:var(--c-acento);font-size:1.3em;line-height:1;transition:transform .2s}
+.paneles details[open] summary::after{transform:rotate(45deg)}
+.paneles .contenido{padding:0 18px 14px;color:var(--c-texto-suave)}
+.paneles .contenido p{margin:0}
+
+/* ============ LÁMINA cofres ============ */
+.cofres{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:14px;margin-top:1em}
+.cofre{font:inherit;color:var(--c-texto);cursor:pointer;border:2px solid var(--c-borde);background:linear-gradient(160deg,#ffffff1c,#ffffff08);border-radius:var(--radio);padding:16px 12px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;transition:transform .2s}
+.cofre:hover{transform:translateY(-3px) rotate(-1deg)}
+.cofre .tapa{font-size:2.6rem;line-height:1}
+.cofre .rotulo{font-weight:800}
+.cofre .secreto{display:none;font-size:.95em}
+.cofre.abierto{grid-column:span 2;border-color:var(--c-acento);cursor:default;animation:info-pop .35s}
+.cofre.abierto:hover{transform:none}
+.cofre.abierto .rotulo{display:none}
+.cofre.abierto .secreto{display:block}
+@media(max-width:420px){.cofre.abierto{grid-column:auto}}
+.cofres-contador{margin-top:14px;color:var(--c-texto-suave)}
+.cofres-contador b{color:var(--c-acento)}
+
+/* ============ LÁMINA glosario ============ */
+.buscador{width:100%;max-width:420px;font:inherit;padding:.7em 1em;border-radius:999px;border:1px solid var(--c-borde);background:var(--c-superficie);color:var(--c-texto);margin:.5em 0 1em}
+.buscador::placeholder{color:var(--c-texto-suave)}
+.glosario{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin:0}
+.glosario div{background:var(--c-superficie);border:1px solid var(--c-borde);border-radius:14px;padding:12px 16px}
+.glosario div[hidden]{display:none}
+.glosario dt{font-weight:800;color:var(--c-acento)}
+.glosario dd{margin:.2em 0 0}
+
+/* ============ LÁMINA linea-tiempo ============ */
+.linea-tiempo{list-style:none;margin:1.2em 0 0;padding:0 0 0 28px;border-left:3px solid var(--c-borde)}
+.linea-tiempo li{position:relative;margin-bottom:1.3em}
+.linea-tiempo li::before{content:"";position:absolute;left:-37px;top:.35em;width:15px;height:15px;border-radius:50%;background:var(--c-acento);box-shadow:0 0 0 4px var(--c-fondo)}
+.linea-tiempo .fecha{font-weight:800;color:var(--c-acento);display:block}
+
+/* ============ LÁMINA resumen ============ */
+.resumen{list-style:none;padding:0;margin:1em 0 1.5em;display:grid;gap:10px}
+.resumen li{background:var(--c-superficie);border:1px solid var(--c-borde);border-radius:14px;padding:14px 16px 14px 48px;position:relative}
+.resumen li::before{content:"✔";position:absolute;left:16px;top:13px;color:var(--c-ok);font-weight:800}
+
+/* ============ QUIZ ============ */
+.quiz{max-width:760px;margin-top:1em;background:var(--c-superficie);border:1px solid var(--c-borde);border-radius:var(--radio);padding:clamp(16px,3vw,28px)}
+.quiz-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--c-texto-suave);font-size:.9em}
+.quiz-racha{color:var(--c-acento);font-weight:800}
+.quiz-barra{height:8px;background:#ffffff1a;border-radius:999px;margin:10px 0 16px;overflow:hidden}
+.quiz-barra span{display:block;height:100%;background:linear-gradient(90deg,var(--c-primario),var(--c-acento));transition:width .4s}
+.quiz h3{font-size:1.25em;margin:.2em 0 .8em}
+.quiz h3:focus{outline:none}
+.quiz-opciones{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.quiz-opciones button{width:100%;text-align:left;font:inherit;color:var(--c-texto);background:#ffffff10;border:2px solid var(--c-borde);border-radius:14px;padding:.8em 1em;cursor:pointer;min-height:52px;transition:border-color .15s,transform .15s}
+.quiz-opciones button:hover:not(:disabled){border-color:var(--c-primario);transform:translateX(3px)}
+.quiz-opciones button:disabled{cursor:default}
+.quiz-opciones button.correcta{border-color:var(--c-ok);background:#4ade8030}
+.quiz-opciones button.incorrecta{border-color:var(--c-mal);background:#f8717130;animation:tiembla .4s}
+.quiz-feedback{margin:14px 0;padding:12px 16px;border-radius:14px}
+.quiz-feedback.ok{background:#4ade8022;border:1px solid var(--c-ok)}
+.quiz-feedback.mal{background:#f8717122;border:1px solid var(--c-mal)}
+.quiz-final{text-align:center}
+.quiz-final .grande{font-size:3.5rem;font-weight:800;color:var(--c-acento);display:block}
+.quiz-final .estrellas-final{font-size:2.6rem;letter-spacing:.1em}
+.quiz-final .estrellas-final span{display:inline-block;animation:pop-estrella .5s both}
+.quiz-final .estrellas-final span:nth-child(2){animation-delay:.2s}
+.quiz-final .estrellas-final span:nth-child(3){animation-delay:.4s}
+
+/* ============ JUEGO FINAL (memorama y parejas) ============ */
+.juego{margin-top:1em}
+.juego-meta{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--c-texto-suave)}
+.juego-meta b{color:var(--c-acento)}
+.juego-fin{background:var(--c-superficie);border:1px solid var(--c-acento);border-radius:var(--radio);padding:18px;text-align:center;margin-top:1em;animation:info-pop .4s}
+.juego-fin h3{margin:0 0 .6em}
+.memorama{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr));gap:10px;margin-top:1em;perspective:900px}
+.mem-carta{font:inherit;color:var(--c-texto);border:0;padding:0;background:none;cursor:pointer;min-height:110px;position:relative;transform-style:preserve-3d;transition:transform .45s}
+.mem-carta.abierta,.mem-carta.hecho{transform:rotateY(180deg)}
+.mem-carta > span{position:absolute;inset:0;display:grid;place-items:center;padding:10px;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--c-borde);text-align:center;font-size:.92em;line-height:1.25}
+.mem-carta .mem-dorso{background:linear-gradient(135deg,var(--c-primario),var(--c-acento));font-size:2rem;color:#111}
+.mem-carta .mem-cara{background:var(--c-fondo-2);transform:rotateY(180deg);font-weight:700}
+.mem-carta.hecho{cursor:default}
+.mem-carta.hecho .mem-cara{border-color:var(--c-ok);background:color-mix(in srgb,var(--c-ok) 22%,var(--c-fondo-2))}
+.mem-carta.error .mem-cara{border-color:var(--c-mal);animation:tiembla .4s}
+.parejas{display:grid;gap:16px;margin-top:1em}
+.parejas-terminos{display:flex;flex-wrap:wrap;gap:10px}
+.parejas-terminos button,.parejas-defs button{font:inherit;color:var(--c-texto);cursor:pointer;border:2px solid var(--c-borde);background:var(--c-superficie);transition:transform .15s,border-color .15s,background .2s}
+.parejas-terminos button{border-radius:999px;padding:.6em 1.1em;font-weight:800;min-height:48px}
+.parejas-defs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.parejas-defs button{border-radius:14px;padding:12px 14px;text-align:left;min-height:56px;font-size:.95em}
+.parejas button:hover:not([disabled]){transform:translateY(-2px);border-color:var(--c-primario)}
+.parejas button.elegido{border-color:var(--c-acento);background:#ffffff26;transform:scale(1.04)}
+.parejas button.hecho{border-color:var(--c-ok);background:#4ade8026;cursor:default;opacity:.75}
+.parejas button.error{border-color:var(--c-mal);animation:tiembla .4s}
+
+/* ============ CONTRAPORTADA ============ */
+.contraportada{text-align:center}
+.contraportada .ilustracion{font-size:clamp(3.5rem,12vw,6rem);line-height:1;animation:flota 5s ease-in-out infinite}
+.contraportada .felicita{font-size:1.15em;max-width:52ch;margin:0 auto 1.2em}
+.contraportada .acciones{justify-content:center}
+.cierre{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:0 0 1.2em}
+.cierre-caja{background:var(--c-superficie);border:1px solid var(--c-borde);border-radius:var(--radio);padding:16px}
+.cierre-caja .icono{font-size:2rem}
+.cierre-caja h3{margin:.2em 0}
+.cierre-caja p{margin:0;font-weight:700;color:var(--c-acento)}
+.medalla{background:linear-gradient(135deg,#ffffff1f,#ffffff05);border:2px solid var(--c-acento);border-radius:var(--radio);padding:20px;margin:0 0 1.5em;display:grid;gap:12px;text-align:left}
+.medalla-cabeza{display:flex;gap:16px;align-items:center}
+.medalla-cabeza .grande{font-size:3.4rem;line-height:1;animation:flota 4s ease-in-out infinite}
+.medalla-cabeza b{color:var(--c-acento)}
+.logros{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;list-style:none;padding:0;margin:0}
+.logros li{background:#ffffff12;border-radius:12px;padding:8px 10px;font-size:.88em;display:flex;gap:8px;align-items:center}
+.logros li.bloqueado{opacity:.45;filter:grayscale(1)}
+.logros li .e{font-size:1.4em}
+.invitacion{display:flex;gap:14px;align-items:center;text-align:left;background:linear-gradient(135deg,var(--c-primario),var(--c-acento));color:#111;border-radius:var(--radio);padding:16px 20px;margin:0 0 1.5em}
+.invitacion .icono{font-size:2.4rem}
+.invitacion h3{margin:0 0 .2em;color:#111}
+.invitacion p{margin:0;color:#111}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="progreso" aria-hidden="true"><span></span></div>
+<div id="anuncio" class="solo-lectores" aria-live="polite"></div>
+
+<!-- Marcador de juego: estrellas, rango y sonido (lo maneja el motor) -->
+<div class="hud" role="status" aria-label="Tu progreso">
+  <span class="hud-rango" id="hud-rango"></span>
+  <span class="hud-estrellas" id="hud-caja">⭐ <b id="hud-estrellas">0</b></span>
+  <button type="button" id="hud-sonido" aria-pressed="false" aria-label="Activar sonido">🔇</button>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<main id="contenido">
+
+<!-- ═══════════ PORTADA (fija) ═══════════ -->
+<section class="slide portada" data-titulo="Portada" aria-labelledby="t-portada">
+  <div class="ilustracion" aria-hidden="true">🍎</div>
+  <h1 id="t-portada">Caída libre</h1>
+  <p class="subtitulo">¿Por qué un martillo y una pluma caen igual en la Luna? Descubre la física de todo lo que cae.</p>
+  <div><button class="btn btn-grande late" data-ir="siguiente">Comenzar la aventura →</button></div>
+  <p class="mision">🎯 Misión: explora, juega y acierta el quiz para ganar ⭐ y medallas</p>
+  <p class="pista-deslizar">En el celular puedes deslizar con el dedo ← →</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     LÁMINAS DE CONTENIDO · tantas como «pantallas» del formulario (n, de 2 a 12; sin formulario: 3)
+     La página tiene SIEMPRE n + 4 láminas: portada + n de contenido + quiz + juego + contraportada.
+     NO añadas ninguna otra lámina fuera de este bloque.
+
+     Reglas de las n láminas (cada una es una sección con clases «slide lamina» y su data-formato):
+       · EXACTAMENTE 1 «diagrama»: diagrama académico detallado del tema (SVG con partes que se tocan).
+       · AL MENOS 1 «animacion»: dibujo animado hecho con ffmpeg (máximo 2).
+       · Las demás (n − 2): elige del catálogo lo que mejor enseñe cada subtema.
+       · Ningún formato más de 2 veces y nunca dos láminas seguidas con el mismo formato.
+       · Cada lámina trata un subtema distinto.
+     Catálogo (abajo hay un ejemplo de cada uno: cópialo las veces que haga falta y BORRA los que no uses):
+       diagrama · animacion · giratorias · app · estatica · interactiva · datos · paneles · cofres · glosario · linea-tiempo · resumen
+     «diagrama», «cofres» y «glosario» solo pueden aparecer una vez.
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<!-- CONTENIDO:INICIO laminas -->
+
+<section class="slide lamina" data-formato="estatica" data-titulo="¿Qué es la caída libre?" hidden>
+  <span class="etiqueta">Lámina <span class="lam-num"></span></span>
+  <h2>🍎 ¿Qué es la caída libre?</h2>
+  <div class="estatica">
+    <figure class="estatica-dibujo">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Una bola que cae: cada medio segundo recorre más distancia que antes">
+        <line x1="60" y1="20" x2="60" y2="285" stroke="#cfc8f5" stroke-width="3"/>
+        <g fill="#cfc8f5" font-size="14"><text x="20" y="30">0 s</text><text x="14" y="50">0,5 s</text><text x="20" y="98">1 s</text><text x="14" y="168">1,5 s</text><text x="20" y="270">2 s</text></g>
+        <circle cx="170" cy="25" r="12" fill="#a78bfa" opacity=".45"/>
+        <circle cx="170" cy="45" r="12" fill="#a78bfa" opacity=".55"/>
+        <circle cx="170" cy="93" r="12" fill="#a78bfa" opacity=".7"/>
+        <circle cx="170" cy="163" r="12" fill="#a78bfa" opacity=".85"/>
+        <circle cx="170" cy="265" r="14" fill="#22d3ee"/>
+        <path d="M300 60 V200" stroke="#f0abfc" stroke-width="6"/><path d="M285 195 L300 225 L315 195Z" fill="#f0abfc"/>
+        <text x="300" y="45" fill="#f0abfc" font-size="18" text-anchor="middle" font-weight="bold">g</text>
+        <text x="300" y="250" fill="#f0abfc" font-size="15" text-anchor="middle">9,8 m/s²</text>
+      </svg>
+      <figcaption>Cada medio segundo la bola recorre más distancia: va cada vez más rápido.</figcaption>
+    </figure>
+    <div class="estatica-texto">
+      <p>Un cuerpo está en <strong>caída libre</strong> cuando la única fuerza que actúa sobre él es su peso, es decir, la atracción de la gravedad. Una manzana que se suelta del árbol, una piedra que dejas caer desde un puente o un astronauta que suelta un martillo en la Luna son ejemplos.</p>
+      <p>Cerca de la superficie de la Tierra, la gravedad acelera a todos los cuerpos con <strong>g ≈ 9,8 m/s²</strong>. Eso significa que su velocidad aumenta 9,8 m/s <em>cada segundo</em>. Es un movimiento rectilíneo uniformemente acelerado (MRUA).</p>
+      <p>En la vida real, el aire frena a los objetos. Por eso una hoja cae más despacio que una piedra. La caída libre «ideal» imagina que no hay aire: así todo cae igual.</p>
+      <blockquote>Sin aire, todos los cuerpos caen con la misma aceleración, sin importar su masa.</blockquote>
+      <ul class="estatica-lista">
+        <li>Velocidad: <strong>v = g·t</strong></li>
+        <li>Distancia recorrida: <strong>h = ½·g·t²</strong></li>
+        <li>Si sueltas el objeto, empieza con velocidad 0.</li>
+        <li>Lanzar algo hacia arriba también es caída libre: la gravedad lo frena y luego lo hace bajar.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide lamina" data-formato="animacion" data-titulo="Una caída a cámara lenta" hidden>
+  <span class="etiqueta">Lámina <span class="lam-num"></span></span>
+  <h2>🎥 Una caída a cámara lenta</h2>
+  <p class="intro-texto">Mira una bola soltada desde 20 m. Cada medio segundo dejamos una «foto» de dónde estaba.</p>
+  <div class="fig-zona">
+    <figure class="fig-anim">
+      <img src="img/animacion-1.webp" data-fijo="img/animacion-1.png" width="960" height="540" alt="Una bola cae junto a una regla de 0 a 20 metros; sus posiciones cada medio segundo quedan cada vez más separadas" loading="lazy">
+      <button class="fig-pausa" type="button" aria-pressed="false">⏸ Pausa</button>
+      <figcaption>Animación a la mitad de velocidad. Escala: 20 m de caída en 2 s.</figcaption>
+    </figure>
+    <ul class="fig-claves">
+      <li><b>Las «fotos» se separan</b> En tiempos iguales recorre cada vez más: 1,2 m, luego 3,7 m, luego 6,1 m, luego 8,6 m.</li>
+      <li><b>La velocidad crece igual</b> Cada 0,5 s gana 4,9 m/s. Eso es una aceleración constante de 9,8 m/s².</li>
+      <li><b>Distancia ∝ tiempo²</b> En 1 s cae 4,9 m; en 2 s, 19,6 m: el doble de tiempo, ¡cuatro veces la distancia!</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide lamina" data-formato="diagrama" data-titulo="Anatomía de una caída" hidden>
+  <span class="etiqueta">Lámina <span class="lam-num"></span> · Explora</span>
+  <h2>Anatomía de una caída</h2>
+  <p class="intro-texto">Toca cada parte que brilla para descubrirla.</p>
+  <p class="diagrama-contador" id="diagrama-contador"></p>
+  <div class="diagrama">
+    <div class="diagrama-lienzo">
+      <svg viewBox="0 0 800 450" role="group" aria-label="Anatomía de una caída">
+        <defs>
+          <marker id="fl-roja" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#fb7185"/></marker>
+          <marker id="fl-cian" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#7dd3fc"/></marker>
+          <marker id="fl-verde" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#4ade80"/></marker>
+          <marker id="fl-blanca" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#cfc8f5"/></marker>
+        </defs>
+        <!-- escena -->
+        <rect x="40" y="40" width="120" height="14" rx="4" fill="#3b2a7a"/>
+        <rect x="40" y="420" width="400" height="20" fill="#2a1d66"/>
+        <text x="60" y="34" fill="#cfc8f5" font-size="15">Punto de partida (v = 0)</text>
+        <circle cx="250" cy="70" r="16" fill="#a78bfa" opacity=".3"/>
+        <circle cx="250" cy="110" r="16" fill="#a78bfa" opacity=".45"/>
+        <line x1="250" y1="86" x2="250" y2="180" stroke="#a78bfa" stroke-dasharray="4 6" opacity=".6"/>
+        <circle cx="250" cy="210" r="24" fill="#a78bfa"/>
+        <text x="250" y="216" fill="#0b0a24" font-size="16" font-weight="bold" text-anchor="middle">m</text>
+
+        <g class="punto-activo" data-id="altura" data-nombre="Altura (h)">
+          <rect class="anillo" x="78" y="54" width="64" height="370" rx="10"/>
+          <line x1="110" y1="62" x2="110" y2="412" stroke="#cfc8f5" stroke-width="3" marker-start="url(#fl-blanca)" marker-end="url(#fl-blanca)"/>
+          <rect x="88" y="222" width="44" height="28" rx="6" fill="#1e1250"/>
+          <text x="110" y="242" fill="#fff" font-size="20" font-weight="bold" text-anchor="middle">h</text>
+        </g>
+        <g class="punto-activo" data-id="peso" data-nombre="Peso (P = m·g)">
+          <rect class="anillo" x="222" y="236" width="120" height="100" rx="10"/>
+          <line x1="250" y1="236" x2="250" y2="318" stroke="#fb7185" stroke-width="6" marker-end="url(#fl-roja)"/>
+          <text x="264" y="300" fill="#fb7185" font-size="18" font-weight="bold">P = m·g</text>
+        </g>
+        <g class="punto-activo" data-id="aire" data-nombre="Resistencia del aire">
+          <rect class="anillo" x="200" y="128" width="110" height="58" rx="10"/>
+          <line x1="250" y1="184" x2="250" y2="146" stroke="#7dd3fc" stroke-width="5" marker-end="url(#fl-cian)"/>
+          <text x="262" y="160" fill="#7dd3fc" font-size="16" font-weight="bold">Aire</text>
+        </g>
+        <g class="punto-activo" data-id="velocidad" data-nombre="Velocidad (v)">
+          <rect class="anillo" x="300" y="186" width="70" height="104" rx="10"/>
+          <line x1="320" y1="196" x2="320" y2="270" stroke="#4ade80" stroke-width="6" marker-end="url(#fl-verde)"/>
+          <text x="336" y="240" fill="#4ade80" font-size="22" font-weight="bold">v</text>
+        </g>
+        <g class="punto-activo" data-id="aceleracion" data-nombre="Aceleración g">
+          <circle class="anillo" cx="370" cy="100" r="50"/>
+          <circle cx="370" cy="100" r="42" fill="#22d3ee"/>
+          <text x="370" y="96" fill="#0b0a24" font-size="22" font-weight="bold" text-anchor="middle">g</text>
+          <text x="370" y="118" fill="#0b0a24" font-size="13" font-weight="bold" text-anchor="middle">9,8 m/s²</text>
+        </g>
+        <g class="punto-activo" data-id="tiempo" data-nombre="Tiempo de caída (t)">
+          <circle class="anillo" cx="370" cy="370" r="40"/>
+          <rect x="363" y="326" width="14" height="10" rx="2" fill="#cfc8f5"/>
+          <circle cx="370" cy="370" r="32" fill="#1e1250" stroke="#cfc8f5" stroke-width="4"/>
+          <line x1="370" y1="370" x2="370" y2="348" stroke="#f0abfc" stroke-width="4" stroke-linecap="round"/>
+          <line x1="370" y1="370" x2="385" y2="378" stroke="#f0abfc" stroke-width="3" stroke-linecap="round"/>
+          <text x="370" y="412" fill="#cfc8f5" font-size="15" text-anchor="middle">t</text>
+        </g>
+        <g class="punto-activo" data-id="grafica" data-nombre="Gráfica velocidad-tiempo">
+          <rect class="anillo" x="462" y="56" width="326" height="370" rx="12"/>
+          <rect x="470" y="64" width="310" height="354" rx="10" fill="#120a33"/>
+          <line x1="510" y1="380" x2="765" y2="380" stroke="#cfc8f5" stroke-width="2" marker-end="url(#fl-blanca)"/>
+          <line x1="510" y1="380" x2="510" y2="85" stroke="#cfc8f5" stroke-width="2" marker-end="url(#fl-blanca)"/>
+          <text x="752" y="404" fill="#cfc8f5" font-size="15">t</text>
+          <text x="488" y="100" fill="#cfc8f5" font-size="15">v</text>
+          <line x1="510" y1="380" x2="680" y2="100" stroke="#4ade80" stroke-width="4"/>
+          <text x="600" y="150" fill="#4ade80" font-size="14">sin aire</text>
+          <path d="M510 380 C 570 280, 620 220, 750 212" fill="none" stroke="#7dd3fc" stroke-width="4"/>
+          <line x1="510" y1="210" x2="760" y2="210" stroke="#f0abfc" stroke-width="2" stroke-dasharray="6 6"/>
+          <text x="640" y="240" fill="#7dd3fc" font-size="14">con aire</text>
+          <text x="600" y="200" fill="#f0abfc" font-size="13">velocidad terminal</text>
+        </g>
+      </svg>
+    </div>
+    <div class="diagrama-info" id="diagrama-info" aria-live="polite">
+      <h3>Elige una parte</h3>
+      <p>La información aparecerá aquí.</p>
+    </div>
+  </div>
+  <div class="diagrama-botones" id="diagrama-botones" aria-label="Partes del diagrama"></div>
+</section>
+
+<section class="slide lamina" data-formato="interactiva" data-libre="simulacion" data-titulo="Laboratorio de caídas" hidden>
+  <span class="etiqueta">Lámina <span class="lam-num"></span></span>
+  <h2>🧪 Laboratorio de caídas</h2>
+  <p class="intro-texto">Elige un lugar del sistema solar y una altura. Calcula el tiempo y la velocidad al llegar al suelo, y pulsa «Soltar» para verlo en tiempo real.</p>
+  <style>
+    .sim{display:grid;gap:20px;max-width:900px}
+    @media(min-width:760px){.sim{grid-template-columns:1fr 130px;align-items:start}}
+    .sim-planetas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .sim-planetas button{font:inherit;font-size:.92em;cursor:pointer;border-radius:999px;padding:.45em 1em;border:1px solid var(--c-borde);background:var(--c-superficie);color:var(--c-texto);min-height:44px}
+    .sim-planetas button[aria-pressed="true"]{background:var(--c-acento);color:#111;font-weight:800}
+    .sim-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+    .sim-res div{background:var(--c-superficie);border:1px solid var(--c-borde);border-radius:14px;padding:12px 14px}
+    .sim-res b{display:block;font-size:1.5em;color:var(--c-acento)}
+    .sim-formula{color:var(--c-texto-suave);font-size:.92em}
+    .sim-tubo{height:320px;width:110px;margin:0 auto;border:2px solid var(--c-borde);border-radius:14px;position:relative;background:linear-gradient(#ffffff08,#ffffff18);overflow:hidden}
+    .sim-tubo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--c-primario)}
+    .sim-bola{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--c-acento));position:absolute;left:36px;top:6px}
+    .sim-reloj{text-align:center;font-weight:800;font-size:1.2em;margin-top:8px;color:var(--c-acento)}
+  </style>
+  <div class="libre">
+    <div class="sim no-deslizar" id="sim">
+      <div>
+        <div class="sim-planetas" role="group" aria-label="Lugar de la caída">
+          <button type="button" data-g="9.8" data-nombre="tierra" aria-pressed="true">🌍 Tierra · 9,8</button>
+          <button type="button" data-g="1.62" data-nombre="luna" aria-pressed="false">🌙 Luna · 1,6</button>
+          <button type="button" data-g="3.72" data-nombre="marte" aria-pressed="false">🔴 Marte · 3,7</button>
+          <button type="button" data-g="24.8" data-nombre="jupiter" aria-pressed="false">🪐 Júpiter · 24,8</button>
+        </div>
+        <label for="sim-h">Altura de la caída: <output id="sim-h-out"></output></label><br>
+        <input type="range" id="sim-h" min="1" max="100" value="20" data-muestra="sim-h-out" data-unidad=" m">
+        <div class="sim-res" aria-live="polite">
+          <div>⏱️ Tiempo de caída<b id="sim-t">–</b></div>
+          <div>💨 Velocidad final<b id="sim-v">–</b><span id="sim-k"></span></div>
+        </div>
+        <p class="sim-formula">t = √(2h / g) · v = √(2·g·h) · (valores en m/s², sin resistencia del aire)</p>
+        <button class="btn" type="button" id="sim-soltar">⬇️ ¡Soltar!</button>
+      </div>
+      <div>
+        <div class="sim-tubo" aria-hidden="true"><div class="sim-bola" id="sim-bola"></div></div>
+        <p class="sim-reloj" id="sim-reloj">0,00 s</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide lamina" data-formato="linea-tiempo" data-titulo="De Aristóteles a la Luna" hidden>
+  <span class="etiqueta">Lámina <span class="lam-num"></span> · Historia</span>
+  <h2>⏳ De Aristóteles a la Luna</h2>
+  <ol class="linea-tiempo">
+    <li><span class="fecha">Siglo IV a. C. · Aristóteles</span>Afirma que los cuerpos pesados caen más rápido que los ligeros, en proporción a su peso. Esta idea dura casi 2000 años.</li>
+    <li><span class="fecha">1589–1592 · Galileo en Pisa</span>Según su alumno Viviani, Galileo soltó bolas de distinta masa desde la Torre de Pisa. Muchos historiadores creen que fue más bien un experimento mental.</li>
+    <li><span class="fecha">Principios del siglo XVII · Planos inclinados</span>Galileo hace rodar bolas por rampas para «frenar» la caída y poder medir los tiempos. Descubre que la distancia crece con el cuadrado del tiempo.</li>
+    <li><span class="fecha">1638 · «Dos nuevas ciencias»</span>Galileo publica sus leyes del movimiento acelerado: sin aire, todos los cuerpos caen igual.</li>
+    <li><span class="fecha">1687 · Newton</span>En sus «Principia», Newton explica la caída con su ley de la gravitación y la ley F = m·a.</li>
+    <li><span class="fecha">1901 · Un valor oficial</span>Se fija la «gravedad estándar»: g = 9,80665 m/s², el valor que usamos redondeado a 9,8.</li>
+    <li><span class="fecha">1971 · Apolo 15</span>El astronauta David Scott suelta un martillo y una pluma en la Luna. Sin aire, ¡llegan al suelo a la vez!</li>
+    <li><span class="fecha">2012 · Salto desde la estratosfera</span>Felix Baumgartner salta desde unos 39 km de altura y alcanza 1357 km/h: más rápido que el sonido.</li>
+  </ol>
+</section>
+
+<section class="slide lamina" data-formato="animacion" data-titulo="Martillo contra pluma" hidden>
+  <span class="etiqueta">Lámina <span class="lam-num"></span></span>
+  <h2>🪶 Martillo contra pluma</h2>
+  <p class="intro-texto">Soltamos un martillo y una pluma a la vez. A la izquierda hay aire; a la derecha, no (como en la Luna).</p>
+  <div class="fig-zona">
+    <figure class="fig-anim">
+      <img src="img/animacion-2.webp" data-fijo="img/animacion-2.png" width="960" height="540" alt="Dos escenas: con aire el martillo llega primero y la pluma baja despacio; sin aire el martillo y la pluma llegan juntos" loading="lazy">
+      <button class="fig-pausa" type="button" aria-pressed="false">⏸ Pausa</button>
+      <figcaption>Recreación del experimento del Apolo 15 (1971).</figcaption>
+    </figure>
+    <ul class="fig-claves">
+      <li><b>Con aire</b> La pluma es ligera y ancha: la resistencia del aire casi iguala su peso, así que baja lento y balanceándose.</li>
+      <li><b>Sin aire</b> Solo actúa la gravedad. El martillo tiene más peso, pero también más masa que mover: a = P/m = g para los dos.</li>
+      <li><b>La masa se cancela</b> m·g / m = g. Por eso Galileo tenía razón y Aristóteles no.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide lamina" data-formato="app" data-titulo="FísiCalc: problemas de caída" hidden>
+  <span class="etiqueta">Lámina <span class="lam-num"></span></span>
+  <h2>📱 FísiCalc: problemas de caída</h2>
+  <div class="app-zona">
+    <div class="app-movil" role="group" aria-label="App FísiCalc">
+      <div class="app-estado" aria-hidden="true"><span>9:41</span><span>▂▄▆ 🔋</span></div>
+      <div class="app-barra"><span aria-hidden="true">🧮</span><b>FísiCalc</b></div>
+      <div class="app-pantallas">
+        <div class="app-pantalla" data-tab="📐 Fórmulas">
+          <h3>Tus 4 fórmulas</h3>
+          <p>Para un objeto que se <strong>suelta</strong> (v₀ = 0) y sin aire:</p>
+          <p>1️⃣ <strong>v = g·t</strong></p>
+          <p>2️⃣ <strong>h = ½·g·t²</strong></p>
+          <p>3️⃣ <strong>v = √(2·g·h)</strong></p>
+          <p>4️⃣ <strong>t = √(2h / g)</strong></p>
+          <p>Usa g = 9,8 m/s². Para pasar de m/s a km/h, multiplica por 3,6.</p>
+          <button class="app-btn" type="button" data-app-ir="2">Problema resuelto →</button>
+        </div>
+        <div class="app-pantalla" data-tab="1️⃣ Resuelto">
+          <h3>El puente</h3>
+          <p>Sueltas una piedra desde un puente y tarda <strong>3 s</strong> en tocar el agua. ¿Qué altura tiene el puente?</p>
+          <p><strong>Paso 1.</strong> Datos: t = 3 s, g = 9,8 m/s².</p>
+          <p><strong>Paso 2.</strong> h = ½·9,8·3² = 4,9·9 = <strong>44,1 m</strong>.</p>
+          <p><strong>Paso 3.</strong> Velocidad al llegar: v = 9,8·3 = <strong>29,4 m/s</strong> ≈ 106 km/h.</p>
+          <button class="app-btn" type="button" data-app-ir="3">Ahora tú →</button>
+        </div>
+        <div class="app-pantalla" data-tab="2️⃣ Practica">
+          <h3>La maceta</h3>
+          <p>Una maceta cae desde una ventana a <strong>20 m</strong> de altura. ¿Con qué velocidad llega al suelo?</p>
+          <div class="app-opciones" data-correcta="1">
+            <button>9,8 m/s</button>
+            <button>19,8 m/s</button>
+            <button>39,2 m/s</button>
+            <button>196 m/s</button>
+          </div>
+          <p class="app-respuesta" hidden>v = √(2·9,8·20) = √392 ≈ 19,8 m/s, unos 71 km/h. ¡Por eso nunca hay que dejar cosas sueltas en los balcones!</p>
+          <button class="app-btn" type="button" data-app-ir="4">Reto →</button>
+        </div>
+        <div class="app-pantalla" data-tab="🧠 Reto">
+          <h3>Hacia arriba</h3>
+          <p>Lanzas una pelota hacia arriba a <strong>19,6 m/s</strong>. ¿Cuánto tarda en volver a tu mano?</p>
+          <div class="app-opciones" data-correcta="2">
+            <button>1 s</button>
+            <button>2 s</button>
+            <button>4 s</button>
+            <button>19,6 s</button>
+          </div>
+          <p class="app-respuesta" hidden>Pierde 9,8 m/s cada segundo: tarda 2 s en pararse arriba y otros 2 s en bajar. Total: 4 s. En el punto más alto v = 0, ¡pero la aceleración sigue siendo g!</p>
+          <button class="app-btn" type="button" data-app-ir="5">En la Luna →</button>
+        </div>
+        <div class="app-pantalla" data-tab="🌙 Luna">
+          <h3>La misma caída en la Luna</h3>
+          <p>Soltamos algo desde <strong>5 m</strong> de altura:</p>
+          <p>🌍 Tierra: t = √(2·5 / 9,8) ≈ <strong>1,0 s</strong></p>
+          <p>🌙 Luna: t = √(2·5 / 1,6) ≈ <strong>2,5 s</strong></p>
+          <p>La gravedad de la Luna es unas 6 veces menor, pero el tiempo no es 6 veces mayor: como t depende de la raíz de 1/g, es unas √6 ≈ 2,4 veces mayor.</p>
+        </div>
+      </div>
+    </div>
+    <div class="app-lado">
+      <p class="intro-texto">Practica con problemas reales: uno resuelto paso a paso, uno para ti y un reto de lanzamiento vertical.</p>
+      <p class="app-pista">📱 Toca las pestañas de abajo o desliza dentro del teléfono.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide lamina" data-formato="datos" data-titulo="Caídas en números" hidden>
+  <span class="etiqueta">Lámina <span class="lam-num"></span> · En números</span>
+  <h2>📊 Caídas en números</h2>
+  <div class="datos-clave">
+    <article class="dato">
+      <span class="icono" aria-hidden="true">🌍</span>
+      <span class="numero">9,8 m/s²</span>
+      <p>Aceleración de la gravedad en la Tierra (valor estándar: 9,80665).</p>
+      <p class="comparacion">😮 Cada segundo de caída sumas unos 35 km/h de velocidad.</p>
+    </article>
+    <article class="dato">
+      <span class="icono" aria-hidden="true">⏱️</span>
+      <span class="numero">4,9 m</span>
+      <p>Lo que cae un objeto en su primer segundo.</p>
+      <p class="comparacion">😮 En 3 s ya cae 44 m: la altura de un edificio de unos 15 pisos.</p>
+    </article>
+    <article class="dato">
+      <span class="icono" aria-hidden="true">🪂</span>
+      <span class="numero">55 m/s</span>
+      <p>Velocidad terminal de un paracaidista boca abajo (unos 200 km/h).</p>
+      <p class="comparacion">😮 Ahí el aire empuja tanto como su peso: ya no acelera más.</p>
+    </article>
+    <article class="dato">
+      <span class="icono" aria-hidden="true">🚀</span>
+      <span class="numero">1357 km/h</span>
+      <p>Velocidad máxima de Felix Baumgartner en 2012, cayendo desde unos 39 km.</p>
+      <p class="comparacion">😮 Mach 1,25: superó la velocidad del sonido sin ningún motor.</p>
+    </article>
+    <article class="dato">
+      <span class="icono" aria-hidden="true">🌙</span>
+      <span class="numero">1,6 m/s²</span>
+      <p>Gravedad en la superficie de la Luna: unas 6 veces menor.</p>
+      <p class="comparacion">😮 Un salto que aquí dura 0,5 s, allí duraría unos 3 s.</p>
+    </article>
+    <article class="dato">
+      <span class="icono" aria-hidden="true">🪐</span>
+      <span class="numero">24,8 m/s²</span>
+      <p>Gravedad de Júpiter a la altura de sus nubes.</p>
+      <p class="comparacion">😮 Allí tu velocidad de caída crecería 2,5 veces más rápido que en la Tierra.</p>
+    </article>
+  </div>
+</section>
+
+<!-- CONTENIDO:FIN laminas -->
+
+<!-- ═══════════ QUIZ (fija) ═══════════ -->
+<section class="slide" data-titulo="Quiz" aria-labelledby="t-quiz" hidden>
+  <span class="etiqueta">Ponte a prueba</span>
+  <h2 id="t-quiz">Quiz: ¿cuánto aprendiste?</h2>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<!-- ═══════════ JUEGO (fija) ═══════════
+     Un juego rápido (no otro quiz) que repase el tema. data-juego:
+       · "memorama"  → cartas boca abajo: encuentra cada pareja (se crea solo con PAREJAS).
+       · "parejas"   → une cada palabra con su significado (se crea solo con PAREJAS).
+       · "propio"    → otro juego tuyo (colorear partes de un SVG, clasificar en cajas, sopa de letras…):
+                       escribe el HTML dentro de #juego y el JS en extras-js; al terminar llama
+                       window.juegoTerminado('Texto del resultado').
+     Elige el que mejor encaje con el tema y escribe en POR_QUE_JUEGO una frase que diga qué se repasa. -->
+<section class="slide" data-titulo="Juego" aria-labelledby="t-juego" hidden>
+  <span class="etiqueta">Mini-juego</span>
+  <h2 id="t-juego">🧩 Une cada concepto con su pareja</h2>
+  <p class="intro-texto">Repasa los conceptos y las fórmulas clave de la caída libre uniendo cada uno con su significado.</p>
+  <div class="juego" id="juego" data-juego="parejas"></div>
+</section>
+
+<!-- ═══════════ CONTRAPORTADA (fija): resultados, felicitaciones e invitación ═══════════ -->
+<section class="slide contraportada" data-titulo="¡Lo lograste!" aria-labelledby="t-fin" hidden>
+  <div class="ilustracion" aria-hidden="true">🎉</div>
+  <h2 id="t-fin">¡Felicidades, terminaste la aventura!</h2>
+  <p class="felicita">¡Ya piensas como Galileo! Ahora sabes por qué, sin aire, todo cae igual y cómo calcular cualquier caída con g = 9,8 m/s².</p>
+  <div class="cierre" aria-live="polite">
+    <article class="cierre-caja"><span class="icono" aria-hidden="true">📝</span><h3>Quiz</h3><p id="cierre-quiz">Todavía no lo has hecho.</p></article>
+    <article class="cierre-caja"><span class="icono" aria-hidden="true">🧩</span><h3>Juego</h3><p id="cierre-juego">Todavía no lo has terminado.</p></article>
+  </div>
+  <div class="medalla" id="medalla" aria-live="polite"></div>
+  <div class="invitacion">
+    <span class="icono" aria-hidden="true">🚀</span>
+    <div><h3>¿Qué quieres descubrir ahora?</h3>
+    <p>Elige un tema nuevo en tu formulario y crea tu próximo demo. ¡Cada tema es una aventura distinta!</p></div>
+  </div>
+  <div class="acciones">
+    <button class="btn" data-ir="inicio">↺ Volver al inicio</button>
+    <a class="btn btn-sec" id="compartir" href="#">📤 Compartir</a>
+    <button class="btn btn-sec" id="reiniciar" type="button">🔄 Jugar desde cero</button>
+  </div>
+  <p class="pie">Fuentes: Wikipedia en español (Caída libre, Gravedad estándar) y Wikipedia en inglés (Equations for a falling body, Surface gravity, Terminal velocity, Galileo's Leaning Tower of Pisa experiment, Apollo 15, Felix Baumgartner).</p>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Navegación entre diapositivas" hidden>
+  <button class="btn btn-sec" data-ir="anterior" aria-label="Diapositiva anterior">←<span class="solo-lectores"> Anterior</span></button>
+  <div>
+    <div class="puntos" id="puntos"></div>
+    <div class="contador" id="contador"></div>
+  </div>
+  <button class="btn" data-ir="siguiente" aria-label="Diapositiva siguiente">Siguiente →</button>
+</nav>
+
+<script>
+/* ==================== DATOS DEL TEMA (rellenar) ==================== */
+
+/* CONTENIDO:INICIO datos-diagrama — una entrada por cada data-id del SVG de la lámina «diagrama» (5 a 8 partes) */
+const DIAGRAMA = {
+  "altura": {
+    titulo: "Altura (h)",
+    texto: "Es la distancia vertical que recorre el cuerpo al caer. Sin aire, h = ½·g·t²: la distancia crece con el cuadrado del tiempo.",
+    datos: ["1 s → 4,9 m", "2 s → 19,6 m", "3 s → 44,1 m"]
+  },
+  "peso": {
+    titulo: "Peso (P = m·g)",
+    texto: "Es la fuerza con que la Tierra atrae al cuerpo, medida en newtons. Un cuerpo con el doble de masa pesa el doble, pero también cuesta el doble acelerarlo: por eso la aceleración es la misma para todos.",
+    datos: ["1 kg → 9,8 N", "a = P / m = g"]
+  },
+  "aire": {
+    titulo: "Resistencia del aire",
+    texto: "Fuerza hacia arriba que se opone al movimiento. Crece con la velocidad y con la superficie del objeto. En la caída libre ideal no existe; en la vida real frena mucho a plumas, hojas y paracaídas.",
+    datos: ["Crece con v", "Depende de la forma"]
+  },
+  "velocidad": {
+    titulo: "Velocidad (v)",
+    texto: "Aumenta lo mismo cada segundo: v = g·t. Si conoces la altura en vez del tiempo, usa v = √(2·g·h).",
+    datos: ["1 s → 9,8 m/s", "2 s → 19,6 m/s", "×3,6 → km/h"]
+  },
+  "aceleracion": {
+    titulo: "Aceleración de la gravedad (g)",
+    texto: "Cerca de la superficie de la Tierra vale unos 9,8 m/s² (el valor estándar es 9,80665). Significa que la velocidad sube 9,8 m/s cada segundo. En otros astros es distinta.",
+    datos: ["Luna: 1,6 m/s²", "Marte: 3,7 m/s²", "Júpiter: 24,8 m/s²"]
+  },
+  "tiempo": {
+    titulo: "Tiempo de caída (t)",
+    texto: "Se despeja de h = ½·g·t², así que t = √(2h / g). Como hay una raíz, si cuadruplicas la altura el tiempo solo se duplica.",
+    datos: ["5 m → 1 s", "20 m → 2 s", "80 m → 4 s"]
+  },
+  "grafica": {
+    titulo: "Gráfica velocidad-tiempo",
+    texto: "Sin aire, la velocidad es una recta que sube sin parar: su pendiente es g. Con aire, la curva se aplana hasta la velocidad terminal, cuando la resistencia del aire iguala al peso y la fuerza total es cero.",
+    datos: ["Pendiente = g", "Fuerza neta 0 → v constante"]
+  }
+};
+/* CONTENIDO:FIN datos-diagrama */
+
+/* CONTENIDO:INICIO datos-curiosidades — no se usa la lámina «cofres» */
+const CURIOSIDADES = [];
+/* CONTENIDO:FIN datos-curiosidades */
+
+/* CONTENIDO:INICIO datos-quiz — EXACTAMENTE 5 preguntas; "correcta" es el índice (0, 1, 2 o 3). Las opciones se barajan solas al mostrarse. */
+const QUIZ = [
+  {
+    pregunta: "Sin aire, sueltas a la vez una bola de 1 kg y otra de 10 kg desde la misma altura. ¿Qué pasa?",
+    opciones: ["Llegan al suelo al mismo tiempo", "La de 10 kg llega mucho antes", "La de 1 kg llega antes", "Depende de la altura"],
+    correcta: 0,
+    explicacion: "La de 10 kg pesa 10 veces más, pero también tiene 10 veces más masa que acelerar: a = m·g / m = g para las dos."
+  },
+  {
+    pregunta: "Sueltas una piedra. ¿Qué velocidad tiene después de 2 s de caída libre? (g = 9,8 m/s²)",
+    opciones: ["19,6 m/s", "9,8 m/s", "4,9 m/s", "39,2 m/s"],
+    correcta: 0,
+    explicacion: "v = g·t = 9,8 · 2 = 19,6 m/s, unos 70 km/h."
+  },
+  {
+    pregunta: "Si una caída dura el doble de tiempo, la distancia recorrida es…",
+    opciones: ["4 veces mayor", "El doble", "La misma", "La mitad"],
+    correcta: 0,
+    explicacion: "h = ½·g·t²: la distancia depende del tiempo al cuadrado. Si t se multiplica por 2, h se multiplica por 2² = 4."
+  },
+  {
+    pregunta: "Lanzas una pelota hacia arriba. En el punto más alto de su recorrido…",
+    opciones: ["Su velocidad es 0, pero su aceleración sigue siendo g hacia abajo", "Su velocidad y su aceleración son 0", "Su aceleración es 0 y su velocidad es máxima", "La gravedad deja de actuar un instante"],
+    correcta: 0,
+    explicacion: "La gravedad nunca se apaga: la pelota se detiene un instante (v = 0), pero sigue acelerando hacia abajo a 9,8 m/s², por eso vuelve a bajar."
+  },
+  {
+    pregunta: "Un paracaidista deja de acelerar y cae con velocidad constante (velocidad terminal). ¿Por qué?",
+    opciones: ["La resistencia del aire iguala a su peso", "Su peso desaparece", "La gravedad se vuelve cero a esa altura", "Porque siempre abre el paracaídas"],
+    correcta: 0,
+    explicacion: "Cuando la fuerza del aire hacia arriba es igual al peso, la fuerza total es cero y, por la ley F = m·a, la aceleración también es cero."
+  }
+];
+/* CONTENIDO:FIN datos-quiz */
+
+/* CONTENIDO:INICIO datos-juego — 6 parejas para «parejas» */
+const PAREJAS = [
+  ["⬇️ g", "9,8 m/s² en la Tierra"],
+  ["⚖️ Peso", "Fuerza P = m·g hacia abajo"],
+  ["💨 Resistencia del aire", "Frena más a lo ligero y ancho"],
+  ["🪂 Velocidad terminal", "El aire iguala al peso"],
+  ["📏 h = ½·g·t²", "Distancia recorrida al caer"],
+  ["🔭 Galileo", "Midió caídas con planos inclinados"]
+];
+/* CONTENIDO:FIN datos-juego */
+
+/* ==================== MOTOR (no hace falta tocarlo) ==================== */
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const anunciar = t => { const a = $('#anuncio'); a.textContent = ''; setTimeout(() => a.textContent = t, 30); };
+  const barajar = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Color de la barra del navegador según el diseño */
+  const fondo = getComputedStyle(document.documentElement).getPropertyValue('--c-fondo').trim();
+  if (fondo) $('meta[name="theme-color"]').content = fondo;
+
+  /* ==================== JUEGO: estrellas, rangos, logros, sonido ==================== */
+  const CLAVE = 'edu-juego:' + location.host + location.pathname;
+  const J = { estrellas: 0, hechos: {}, logros: {}, sonido: false, mejorQuiz: 0, ultimoQuiz: null, juego: null };
+  try { Object.assign(J, JSON.parse(localStorage.getItem(CLAVE) || '{}')); } catch (_) {}
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(J)); } catch (_) {} };
+
+  const RANGOS = [[0, '🌱', 'Semilla'], [10, '🌿', 'Brote'], [25, '🌳', 'Árbol sabio'], [45, '🚀', 'Cohete'], [70, '👑', 'Leyenda']];
+  const LOGROS = {
+    'primer-giro':    ['🃏', 'Primera tarjeta girada'],
+    'todas-tarjetas': ['🎴', 'Giraste todas las tarjetas'],
+    'explorador':     ['🔭', 'Exploraste todo el dibujo'],
+    'cofres':         ['💎', 'Abriste todos los cofres'],
+    'juego':          ['🧩', 'Terminaste el juego'],
+    'racha3':         ['🔥', 'Racha de 3 aciertos'],
+    'apps':           ['📱', 'Usaste todas las apps'],
+    'animaciones':    ['🎬', 'Viste todas las animaciones'],
+    'ordenar':        ['🪜', 'Ordenaste todos los pasos'],
+    'quiz-perfecto':  ['🏆', 'Quiz perfecto'],
+    'viajero':        ['🗺️', 'Visitaste todas las láminas']
+  };
+  const rango = () => RANGOS.reduce((r, x) => J.estrellas >= x[0] ? x : r, RANGOS[0]);
+
+  function pintarHud() {
+    const r = rango();
+    $('#hud-estrellas').textContent = J.estrellas;
+    $('#hud-rango').innerHTML = `${r[1]} <span class="txt"></span>`;
+    $('#hud-rango .txt').textContent = r[2];
+    const s = $('#hud-sonido');
+    s.textContent = J.sonido ? '🔊' : '🔇';
+    s.setAttribute('aria-pressed', J.sonido);
+    s.setAttribute('aria-label', J.sonido ? 'Silenciar sonido' : 'Activar sonido');
+  }
+
+  /* Sonidos cortos generados (sin archivos) */
+  let audio;
+  function sonar(tipo) {
+    if (!J.sonido) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const t = audio.currentTime;
+      const notas = { ok: [660, 880], mal: [240, 180], giro: [560], estrella: [990], logro: [523, 659, 784, 1047] }[tipo] || [];
+      notas.forEach((f, i) => {
+        const o = audio.createOscillator(), g = audio.createGain(), t0 = t + i * .09;
+        o.type = 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.14, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + .18);
+        o.connect(g).connect(audio.destination); o.start(t0); o.stop(t0 + .2);
+      });
+    } catch (_) {}
+  }
+  $('#hud-sonido').addEventListener('click', () => { J.sonido = !J.sonido; guardar(); pintarHud(); sonar('ok'); });
+
+  function confeti(n = 70) {
+    if (sinMovimiento) return;
+    const cs = getComputedStyle(document.documentElement);
+    const colores = [cs.getPropertyValue('--c-acento'), cs.getPropertyValue('--c-primario'), '#ff7ab6', '#7ee8fa', '#ffffff', '#4ade80'];
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement('div'); c.className = 'confeti';
+      Object.assign(c.style, { left: Math.random() * 100 + 'vw', background: colores[i % colores.length], animationDuration: 1.6 + Math.random() * 1.8 + 's', animationDelay: Math.random() * .4 + 's', borderRadius: Math.random() > .5 ? '50%' : '2px' });
+      document.body.appendChild(c); setTimeout(() => c.remove(), 4200);
+    }
+  }
+
+  function toast(emoji, texto) {
+    const t = document.createElement('div'); t.className = 'toast';
+    const e = document.createElement('span'); e.className = 'grande'; e.textContent = emoji;
+    const p = document.createElement('span'); p.textContent = texto;
+    t.append(e, p); $('#toasts').appendChild(t); setTimeout(() => t.remove(), 3800);
+  }
+
+  function masEstrellas(n, el) {
+    const r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : $('#hud-caja').getBoundingClientRect();
+    const m = document.createElement('div'); m.className = 'mas-estrella'; m.textContent = `+${n} ⭐`;
+    m.style.left = (r.left + r.width / 2 - 20) + 'px'; m.style.top = (r.top + 10) + 'px';
+    document.body.appendChild(m); setTimeout(() => m.remove(), 1000);
+    const caja = $('#hud-caja'); caja.classList.remove('salta'); void caja.offsetWidth; caja.classList.add('salta');
+  }
+
+  /* Gana estrellas una sola vez por cada cosa descubierta (clave) */
+  function ganar(clave, n = 1, el) {
+    if (clave) { if (J.hechos[clave]) return false; J.hechos[clave] = 1; }
+    const antes = rango();
+    J.estrellas += n; guardar(); pintarHud(); masEstrellas(n, el); sonar('estrella');
+    const ahora = rango();
+    if (ahora !== antes) { toast(ahora[1], `¡Subiste de rango: ${ahora[2]}!`); confeti(50); sonar('logro'); }
+    return true;
+  }
+  function logro(id) {
+    if (J.logros[id] || !LOGROS[id]) return;
+    J.logros[id] = 1; guardar();
+    toast(LOGROS[id][0], `¡Logro! ${LOGROS[id][1]}`); sonar('logro'); confeti(40); pintarMedalla();
+  }
+  pintarHud();
+
+  /* Solo se muestran los logros que se pueden conseguir en ESTA página */
+  const HAY = { 'primer-giro': '.tarjeta-giro', 'todas-tarjetas': '.tarjeta-giro', explorador: '.punto-activo', cofres: CURIOSIDADES.length > 0 && !!$('#cofres'),
+    juego: '#juego', apps: '.app-pantalla', animaciones: '.fig-anim', ordenar: '.ordenar', 'racha3': QUIZ.length >= 3 };
+  Object.entries(HAY).forEach(([k, v]) => { if (typeof v === 'string' ? !$(v) : !v) delete LOGROS[k]; });
+
+  /* ==================== SLIDES ==================== */
+  const slides = $$('.slide');
+  const nav = $('.nav'), puntos = $('#puntos'), barra = $('.progreso span');
+  let actual = 0;
+
+  const laminas = $$('.slide.lamina');
+  laminas.forEach((s, i) => {
+    const n = $('.lam-num', s); if (n) n.textContent = `${i + 1} de ${laminas.length}`;
+    if (!s.getAttribute('aria-labelledby')) s.setAttribute('aria-label', s.dataset.titulo || `Lámina ${i + 1}`);
+  });
+
+  slides.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', `Ir a ${i + 1}: ${s.dataset.titulo || ''}`);
+    b.addEventListener('click', () => ir(i));
+    if (J.hechos['s' + i]) b.classList.add('visitado');
+    puntos.appendChild(b);
+  });
+
+  function ir(n, foco = true, forzar = false) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n === actual && !forzar) return;
+    const haciaAtras = n < actual;
+    slides[actual].hidden = true;
+    actual = n;
+    const s = slides[n];
+    s.classList.toggle('desde-izq', haciaAtras);
+    s.hidden = false;
+    window.scrollTo(0, 0);
+    nav.hidden = n === 0;
+    $$('button', puntos).forEach((b, i) => { if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    $('#contador').textContent = `${n + 1} / ${slides.length}`;
+    $('[data-ir="anterior"]', nav).disabled = n === 0;
+    const sig = $('[data-ir="siguiente"]', nav);
+    sig.disabled = n === slides.length - 1;
+    barra.style.width = `${(n / (slides.length - 1)) * 100}%`;
+    history.replaceState(null, '', n ? `#${n + 1}` : location.pathname);
+    anunciar(`Diapositiva ${n + 1} de ${slides.length}: ${s.dataset.titulo || ''}`);
+    if (foco) { const h = $('h1,h2', s); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+    /* recompensa por visitar */
+    if (n > 0) { ganar('s' + n, 1); $$('button', puntos)[n].classList.add('visitado'); }
+    if (slides.every((_, i) => i === 0 || J.hechos['s' + i])) logro('viajero');
+    if (s.contains($('#medalla'))) { pintarMedalla(); pintarCierre(); }
+    $$('.fig-anim', s).forEach(f => verAnimacion(f));
+    $$('.app-movil', s).forEach(a => a.__ver && a.__ver());
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-ir]'); if (!b) return;
+    const d = b.dataset.ir;
+    ir(d === 'siguiente' ? actual + 1 : d === 'anterior' ? actual - 1 : 0);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.target.closest?.('input,textarea,select')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') ir(actual + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') ir(actual - 1);
+    else if (e.key === 'Home') ir(0);
+    else if (e.key === 'End') ir(slides.length - 1);
+  });
+
+  /* Deslizar con el dedo */
+  let x0 = null, y0 = null;
+  document.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1 || e.target.closest?.('input,details summary,.app-movil,.memorama,.no-deslizar')) { x0 = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) ir(actual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
+
+  /* ==================== TARJETAS QUE GIRAN ==================== */
+  const cartas = $$('.tarjeta-giro');
+  function contarGiros(grupo) {
+    const c = grupo.__contador; if (!c) return;
+    const t = $$('.tarjeta-giro', grupo), v = t.filter(x => x.classList.contains('vista')).length;
+    c.innerHTML = v === t.length ? '🎉 <b>¡Todas descubiertas!</b>' : `🃏 <b>${v}</b> de ${t.length} tarjetas descubiertas`;
+  }
+  $$('.tarjetas').forEach(g => {
+    if (!$('.tarjeta-giro', g)) return;
+    const c = document.createElement('p'); c.className = 'giro-contador'; c.setAttribute('aria-live', 'polite');
+    g.after(c); g.__contador = c;
+  });
+  cartas.forEach((c, i) => {
+    const frente = $('.frente', c), dorso = $('.dorso', c), grupo = c.closest('.tarjetas');
+    c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-pressed', 'false');
+    if (dorso) dorso.setAttribute('aria-hidden', 'true');
+    if (J.hechos['c' + i]) c.classList.add('vista');
+    const girar = () => {
+      const g = c.classList.toggle('girada');
+      c.setAttribute('aria-pressed', g);
+      if (frente) frente.setAttribute('aria-hidden', g);
+      if (dorso) dorso.setAttribute('aria-hidden', !g);
+      sonar('giro');
+      if (g) {
+        c.classList.add('vista');
+        if (ganar('c' + i, 1, c)) logro('primer-giro');
+        if (cartas.every((_, j) => J.hechos['c' + j])) logro('todas-tarjetas');
+      }
+      if (grupo) contarGiros(grupo);
+    };
+    c.addEventListener('click', girar);
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); girar(); } });
+  });
+  $$('.tarjetas').forEach(contarGiros);
+
+  /* ==================== LÁMINA ANIMACIÓN (ffmpeg) ==================== */
+  const figs = $$('.fig-anim');
+  function verAnimacion(f) {
+    const i = figs.indexOf(f); if (i < 0) return;
+    ganar('f' + i, 1, f);
+    if (figs.every((_, j) => J.hechos['f' + j])) logro('animaciones');
+  }
+  figs.forEach(f => {
+    const img = $('img', f), b = $('.fig-pausa', f); if (!img) return;
+    const animada = img.getAttribute('src'), fija = img.dataset.fijo;
+    if (!b || !fija) { if (b) b.remove(); return; }
+    const pausar = p => {
+      img.src = p ? fija : animada;
+      b.setAttribute('aria-pressed', p); b.textContent = p ? '▶ Animar' : '⏸ Pausa';
+    };
+    b.addEventListener('click', () => pausar(b.getAttribute('aria-pressed') !== 'true'));
+    if (sinMovimiento) pausar(true);
+  });
+
+  /* ==================== LÁMINA APP (celular Android) ==================== */
+  const apps = $$('.app-movil');
+  const todasPantallasApp = () => apps.every((a, ai) => $$('.app-pantalla', a).every((_, i) => J.hechos[`a${ai}:${i}`]));
+  apps.forEach((app, ai) => {
+    const pans = $$('.app-pantalla', app); if (!pans.length) return;
+    const tabs = document.createElement('nav'); tabs.className = 'app-tabs'; tabs.setAttribute('aria-label', 'Pestañas de la app');
+    let cur = 0;
+    const mostrar = (i, premio = true) => {
+      cur = Math.max(0, Math.min(pans.length - 1, i));
+      pans.forEach((p, j) => p.hidden = j !== cur);
+      $$('button', tabs).forEach((b, j) => b.setAttribute('aria-current', j === cur));
+      $('.app-pantallas', app)?.scrollTo?.(0, 0);
+      if (premio) {
+        $$('button', tabs)[cur].classList.add('visto');
+        sonar('giro'); ganar(`a${ai}:${cur}`, 1, $$('button', tabs)[cur]);
+        if (todasPantallasApp()) logro('apps');
+      }
+    };
+    pans.forEach((p, i) => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.textContent = p.dataset.tab || `Pantalla ${i + 1}`;
+      if (J.hechos[`a${ai}:${i}`]) b.classList.add('visto');
+      b.addEventListener('click', () => mostrar(i));
+      tabs.appendChild(b);
+    });
+    app.appendChild(tabs);
+    app.addEventListener('click', e => { const b = e.target.closest('[data-app-ir]'); if (b && app.contains(b)) mostrar(parseInt(b.dataset.appIr, 10) - 1); });
+    let ax = null, ay = null;
+    app.addEventListener('touchstart', e => { if (e.touches.length === 1 && !e.target.closest('input')) { ax = e.touches[0].clientX; ay = e.touches[0].clientY; } else ax = null; }, { passive: true });
+    app.addEventListener('touchend', e => {
+      if (ax === null) return;
+      const dx = e.changedTouches[0].clientX - ax, dy = e.changedTouches[0].clientY - ay;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrar(cur + (dx < 0 ? 1 : -1));
+      ax = null;
+    }, { passive: true });
+    mostrar(0, false);
+    app.__ver = () => mostrar(cur);   /* al entrar en la lámina, cuenta la pantalla visible */
+  });
+
+  /* Preguntas rápidas dentro de la app */
+  $$('.app-opciones').forEach((g, gi) => {
+    const bs = $$('button', g), ok = parseInt(g.dataset.correcta || '0', 10);
+    const resp = g.nextElementSibling && g.nextElementSibling.classList.contains('app-respuesta') ? g.nextElementSibling : null;
+    bs.forEach((b, i) => { b.type = 'button'; b.addEventListener('click', () => {
+      bs.forEach((x, j) => { x.disabled = true; if (j === ok) x.classList.add('correcta'); else if (j === i) x.classList.add('incorrecta'); });
+      if (resp) resp.hidden = false;
+      if (i === ok) { sonar('ok'); ganar('ao' + gi, 1, b); } else sonar('mal');
+    }); });
+  });
+
+  /* Deslizadores: muestran su valor en el <output> indicado */
+  $$('input[type=range][data-muestra]').forEach(r => {
+    const o = document.getElementById(r.dataset.muestra); if (!o) return;
+    const pintar = () => { o.textContent = r.value + (r.dataset.unidad || ''); };
+    r.addEventListener('input', pintar); pintar();
+    r.addEventListener('change', () => ganar('r:' + r.dataset.muestra, 1, r), { once: true });
+  });
+
+  /* ==================== LÁMINA INTERACTIVA: ordenar y verdadero/falso ==================== */
+  const listas = $$('.ordenar');
+  listas.forEach((ol, oi) => {
+    const items = $$('li', ol);
+    let orden = barajar(items);
+    if (orden.every((li, i) => li === items[i]) && items.length > 1) orden = [...items.slice(1), items[0]];
+    items.forEach(li => {
+      const t = document.createElement('span'); while (li.firstChild) t.appendChild(li.firstChild); li.appendChild(t);
+      const sube = document.createElement('button'), baja = document.createElement('button');
+      sube.type = baja.type = 'button'; sube.textContent = '↑'; baja.textContent = '↓';
+      sube.setAttribute('aria-label', 'Subir'); baja.setAttribute('aria-label', 'Bajar');
+      sube.addEventListener('click', () => { if (li.previousElementSibling) ol.insertBefore(li, li.previousElementSibling); ol.classList.remove('bien'); sube.focus(); });
+      baja.addEventListener('click', () => { if (li.nextElementSibling) ol.insertBefore(li.nextElementSibling, li); ol.classList.remove('bien'); baja.focus(); });
+      li.append(sube, baja);
+    });
+    orden.forEach(li => ol.appendChild(li));
+    const acc = document.createElement('div'); acc.className = 'ordenar-acciones';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = '✔ Comprobar orden';
+    const msg = document.createElement('span'); msg.setAttribute('aria-live', 'polite');
+    acc.append(b, msg); ol.after(acc);
+    b.addEventListener('click', () => {
+      const bien = $$('li', ol).every((li, i) => parseInt(li.dataset.pos, 10) === i + 1);
+      ol.classList.toggle('bien', bien);
+      msg.textContent = bien ? '🎉 ¡Orden perfecto!' : '🤔 Todavía no. Mueve los pasos con ↑ ↓';
+      if (bien) { sonar('ok'); confeti(30); ganar('o' + oi, 2, b); if (listas.every((_, j) => J.hechos['o' + j])) logro('ordenar'); }
+      else sonar('mal');
+    });
+  });
+  $$('.vf-item').forEach((it, vi) => {
+    const exp = $('.vf-exp', it), v = it.dataset.v === 'si';
+    const caja = document.createElement('div');
+    [['si', '✅ Verdadero'], ['no', '❌ Falso']].forEach(([r, txt]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = txt;
+      b.addEventListener('click', () => {
+        const ok = (r === 'si') === v;
+        $$('button', caja).forEach(x => x.disabled = true);
+        b.classList.add(ok ? 'correcta' : 'incorrecta');
+        if (exp) { exp.hidden = false; exp.insertAdjacentText('afterbegin', ok ? '¡Bien! ' : 'Ups. '); }
+        if (ok) { sonar('ok'); ganar('v' + vi, 1, b); } else sonar('mal');
+      });
+      caja.appendChild(b);
+    });
+    if (exp) it.insertBefore(caja, exp); else it.appendChild(caja);
+  });
+
+  /* Para el JS propio de las láminas (extras-js): window.ganarEstrella('clave', 1, elemento) */
+  window.ganarEstrella = (clave, n = 1, el) => ganar('x:' + clave, n, el);
+
+  /* ==================== LÁMINA DIAGRAMA ==================== */
+  const info = $('#diagrama-info'), botones = $('#diagrama-botones');
+  const partes = $$('.punto-activo');
+  const ids = [...new Set(partes.map(p => p.dataset.id))];
+  function contarPartes() {
+    if (!$('#diagrama-contador')) return;
+    const v = ids.filter(id => J.hechos['d:' + id]).length;
+    $('#diagrama-contador').innerHTML = v === ids.length ? '🎉 <b>¡Exploraste todo!</b>' : `🔭 <b>${v}</b> de ${ids.length} partes exploradas`;
+  }
+  function marcarVisto(id) {
+    partes.forEach(p => { if (p.dataset.id === id) p.classList.add('visto'); });
+    if (botones) $$('button', botones).forEach(b => { if (b.dataset.id === id) b.classList.add('visto'); });
+  }
+  function mostrarParte(id, el) {
+    const d = DIAGRAMA[id]; if (!d || !info) return;
+    partes.forEach(p => p.classList.toggle('activo', p.dataset.id === id));
+    if (botones) $$('button', botones).forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+    info.innerHTML = '';
+    info.classList.remove('nuevo'); void info.offsetWidth; info.classList.add('nuevo');
+    const h = document.createElement('h3'); h.textContent = d.titulo;
+    const p = document.createElement('p'); p.textContent = d.texto;
+    info.append(h, p);
+    if (d.datos && d.datos.length) {
+      const ul = document.createElement('ul'); ul.className = 'datos';
+      d.datos.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+      info.appendChild(ul);
+    }
+    marcarVisto(id);
+    ganar('d:' + id, 1, el);
+    contarPartes();
+    if (ids.every(x => J.hechos['d:' + x])) logro('explorador');
+  }
+  partes.forEach(p => {
+    const nombre = p.dataset.nombre || (DIAGRAMA[p.dataset.id] || {}).titulo || p.dataset.id;
+    p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button'); p.setAttribute('aria-label', nombre);
+    p.addEventListener('click', () => mostrarParte(p.dataset.id, p));
+    p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mostrarParte(p.dataset.id, p); } });
+    if (!botones || $$('button', botones).some(b => b.dataset.id === p.dataset.id)) return;
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = nombre; b.dataset.id = p.dataset.id;
+    b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => mostrarParte(p.dataset.id, b));
+    botones.appendChild(b);
+  });
+  ids.forEach(id => { if (J.hechos['d:' + id]) marcarVisto(id); });
+  if (ids.length) contarPartes();
+
+  /* ==================== LÁMINA COFRES (¿Sabías que...?) ==================== */
+  const cofres = $('#cofres');
+  function contarCofres() {
+    if (!$('#cofres-contador')) return;
+    const v = CURIOSIDADES.filter((_, i) => J.hechos['k' + i]).length;
+    $('#cofres-contador').innerHTML = v === CURIOSIDADES.length ? '💎 <b>¡Todos los cofres abiertos!</b>' : `🎁 <b>${v}</b> de ${CURIOSIDADES.length} cofres abiertos`;
+  }
+  if (cofres) CURIOSIDADES.forEach((texto, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'cofre'; b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = '<span class="tapa" aria-hidden="true">🎁</span><span class="rotulo"></span><span class="secreto"></span>';
+    $('.rotulo', b).textContent = `Cofre ${i + 1}`;
+    $('.secreto', b).textContent = texto;
+    b.addEventListener('click', () => {
+      if (b.classList.contains('abierto')) return;
+      b.classList.add('abierto'); b.setAttribute('aria-expanded', 'true'); $('.tapa', b).textContent = '💡';
+      sonar('ok'); ganar('k' + i, 1, b); contarCofres();
+      if (CURIOSIDADES.every((_, j) => J.hechos['k' + j])) logro('cofres');
+    });
+    cofres.appendChild(b);
+  });
+  contarCofres();
+
+  /* ==================== JUEGO FINAL (memorama, parejas o propio) ==================== */
+  const juego = $('#juego');
+  function juegoTerminado(texto) {
+    J.juego = String(texto || '¡Juego completado!'); guardar();
+    confeti(); ganar('juego-fin', 3, juego); logro('juego'); pintarCierre();
+  }
+  window.juegoTerminado = juegoTerminado;
+  const pares = PAREJAS.filter(p => p && p[0] && p[1]).map(p => ({ t: String(p[0]), d: String(p[1]) }));
+  function finJuego(titulo, otra) {
+    const fin = document.createElement('div'); fin.className = 'juego-fin'; fin.setAttribute('aria-live', 'polite');
+    fin.innerHTML = '<h3></h3><div class="acciones" style="justify-content:center"><button class="btn btn-sec" type="button">🔀 Jugar otra vez</button><button class="btn" type="button" data-ir="siguiente">Ver mi resultado →</button></div>';
+    $('h3', fin).textContent = titulo;
+    $('button', fin).addEventListener('click', otra);
+    juego.appendChild(fin);
+  }
+
+  /* Memorama: cartas boca abajo, encuentra cada pareja */
+  function memorama() {
+    const sel = barajar(pares).slice(0, 6);
+    let abiertas = [], hechos = 0, intentos = 0, ocupado = false;
+    juego.innerHTML = `<div class="juego-meta"><span>Parejas: <b class="jg-hechos">0</b> / ${sel.length}</span><span>Intentos: <b class="jg-intentos">0</b></span></div>
+      <div class="memorama" role="group" aria-label="Cartas del memorama"></div>`;
+    const mesa = $('.memorama', juego);
+    barajar(sel.flatMap((p, i) => [[p.t, i], [p.d, i]])).forEach(([txt, i]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'mem-carta'; b.dataset.i = i;
+      b.setAttribute('aria-label', 'Carta boca abajo');
+      b.innerHTML = '<span class="mem-dorso" aria-hidden="true">❓</span><span class="mem-cara"></span>';
+      $('.mem-cara', b).textContent = txt;
+      b.addEventListener('click', () => tocar(b, txt));
+      mesa.appendChild(b);
+    });
+    function tocar(b, txt) {
+      if (ocupado || b.classList.contains('abierta') || b.classList.contains('hecho')) return;
+      b.classList.add('abierta'); b.setAttribute('aria-label', txt); sonar('giro');
+      abiertas.push(b);
+      if (abiertas.length < 2) return;
+      intentos++; $('.jg-intentos', juego).textContent = intentos;
+      const [a, c] = abiertas; abiertas = [];
+      if (a.dataset.i === c.dataset.i) {
+        [a, c].forEach(x => { x.classList.remove('abierta'); x.classList.add('hecho'); x.disabled = true; });
+        hechos++; $('.jg-hechos', juego).textContent = hechos; sonar('ok');
+        ganar('m:' + sel[+a.dataset.i].t, 1, c);
+        if (hechos === sel.length) {
+          const t = intentos === sel.length ? `¡Memoria perfecta! ${sel.length} parejas sin fallar 🌟` : `Memorama: ${sel.length} parejas en ${intentos} intentos 🎉`;
+          juegoTerminado(t); finJuego(t, memorama);
+        }
+      } else {
+        ocupado = true; sonar('mal');
+        [a, c].forEach(x => { x.classList.remove('error'); void x.offsetWidth; x.classList.add('error'); });
+        setTimeout(() => { [a, c].forEach(x => { x.classList.remove('abierta', 'error'); x.setAttribute('aria-label', 'Carta boca abajo'); }); ocupado = false; }, 1000);
+      }
+    }
+  }
+
+  /* Parejas: une cada cosa con su significado */
+  function parejas() {
+    const sel = barajar(pares).slice(0, Math.min(6, pares.length));
+    let elegido = null, hechos = 0, intentos = 0;
+    juego.innerHTML = `
+      <div class="juego-meta"><span>Parejas: <b class="jg-hechos">0</b> / ${sel.length}</span><span>Intentos: <b class="jg-intentos">0</b></span></div>
+      <div class="parejas">
+        <div class="parejas-terminos" role="group" aria-label="Palabras"></div>
+        <div class="parejas-defs" role="group" aria-label="Significados"></div>
+      </div>`;
+    const crear = (txt, tipo, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.dataset.tipo = tipo; b.dataset.i = i;
+      b.addEventListener('click', () => tocar(b)); return b;
+    };
+    barajar(sel.map((p, i) => [p, i])).forEach(([p, i]) => $('.parejas-terminos', juego).appendChild(crear(p.t, 't', i)));
+    barajar(sel.map((p, i) => [p, i])).forEach(([p, i]) => $('.parejas-defs', juego).appendChild(crear(p.d, 'd', i)));
+    function tocar(b) {
+      if (b.classList.contains('hecho')) return;
+      if (!elegido || elegido.dataset.tipo === b.dataset.tipo) {
+        if (elegido) elegido.classList.remove('elegido');
+        elegido = elegido === b ? null : b;
+        if (elegido) elegido.classList.add('elegido');
+        return;
+      }
+      intentos++; $('.jg-intentos', juego).textContent = intentos;
+      const a = elegido; elegido = null; a.classList.remove('elegido');
+      if (a.dataset.i === b.dataset.i) {
+        [a, b].forEach(x => { x.classList.add('hecho'); x.disabled = true; });
+        hechos++; $('.jg-hechos', juego).textContent = hechos; sonar('ok');
+        ganar('p:' + sel[+a.dataset.i].t, 1, b);
+        if (hechos === sel.length) {
+          const t = intentos === sel.length ? `¡Perfecto! ${sel.length} parejas sin fallar 🌟` : `Parejas: ${sel.length} unidas en ${intentos} intentos 🎉`;
+          juegoTerminado(t); finJuego(t, parejas);
+        }
+      } else {
+        [a, b].forEach(x => { x.classList.remove('error'); void x.offsetWidth; x.classList.add('error'); });
+        sonar('mal');
+      }
+    }
+  }
+
+  if (juego) {
+    const tipo = juego.dataset.juego || 'memorama';
+    if (tipo === 'parejas' && pares.length >= 2) parejas();
+    else if (tipo !== 'propio' && pares.length >= 2) memorama();
+  }
+
+  /* ==================== QUIZ ==================== */
+  const quiz = $('#quiz');
+  let qi = 0, puntos_ = 0, racha = 0, orden = [];
+  const letras = ['A', 'B', 'C', 'D', 'E'];
+  function pintarPregunta() {
+    const q = QUIZ[qi];
+    orden = barajar(q.opciones.map((_, i) => i));
+    quiz.innerHTML = `
+      <div class="quiz-meta"><span>Pregunta ${qi + 1} de ${QUIZ.length}</span><span class="quiz-racha"></span><span class="quiz-puntos">Puntos: ${puntos_}</span></div>
+      <div class="quiz-barra" aria-hidden="true"><span style="width:${qi / QUIZ.length * 100}%"></span></div>
+      <h3 id="q-enunciado" tabindex="-1"></h3>
+      <ul class="quiz-opciones" role="list" aria-labelledby="q-enunciado"></ul>
+      <div id="q-feedback" aria-live="polite"></div>`;
+    $('#q-enunciado', quiz).textContent = q.pregunta;
+    $('.quiz-racha', quiz).textContent = racha >= 2 ? `🔥 Racha x${racha}` : '';
+    const ul = $('.quiz-opciones', quiz);
+    orden.forEach((original, pos) => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.textContent = `${letras[pos]}. ${q.opciones[original]}`;
+      b.addEventListener('click', () => responder(pos));
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  function responder(pos) {
+    const q = QUIZ[qi], bs = $$('.quiz-opciones button', quiz), ok = orden[pos] === q.correcta, buena = orden.indexOf(q.correcta);
+    bs.forEach((b, j) => { b.disabled = true; if (j === buena) b.classList.add('correcta'); else if (j === pos) b.classList.add('incorrecta'); });
+    if (ok) { puntos_++; racha++; sonar('ok'); confeti(25); ganar('q' + qi, 2, bs[pos]); if (racha >= 3) logro('racha3'); }
+    else { racha = 0; sonar('mal'); }
+    $('.quiz-puntos', quiz).textContent = `Puntos: ${puntos_}`;
+    $('.quiz-racha', quiz).textContent = racha >= 2 ? `🔥 Racha x${racha}` : '';
+    $('.quiz-barra span', quiz).style.width = `${(qi + 1) / QUIZ.length * 100}%`;
+    const fb = $('#q-feedback', quiz);
+    fb.innerHTML = '';
+    const caja = document.createElement('div'); caja.className = `quiz-feedback ${ok ? 'ok' : 'mal'}`;
+    caja.textContent = (ok ? '✅ ¡Correcto! ' : `❌ No exactamente. La respuesta era la ${letras[buena]}. `) + q.explicacion;
+    const sig = document.createElement('button'); sig.className = 'btn';
+    sig.textContent = qi < QUIZ.length - 1 ? 'Siguiente pregunta →' : 'Ver mi resultado';
+    sig.addEventListener('click', () => { qi++; qi < QUIZ.length ? pintarPregunta() : final(); $('h3', quiz)?.focus?.(); });
+    fb.append(caja, sig); sig.focus();
+  }
+  function final() {
+    const n = QUIZ.length, pct = puntos_ / n;
+    const est = pct === 1 ? 3 : pct >= .6 ? 2 : 1;
+    const msg = pct === 1 ? '¡Perfecto! Eres una verdadera experta o experto. 🏆' : pct >= .6 ? '¡Muy bien! Aprendiste mucho. 🌟' : '¡Buen intento! Repasa y vuelve a probar. 💪';
+    J.mejorQuiz = Math.max(J.mejorQuiz || 0, puntos_); J.ultimoQuiz = puntos_; guardar();
+    quiz.innerHTML = `<div class="quiz-final"><div class="estrellas-final" aria-label="${est} de 3 estrellas">${'<span>⭐</span>'.repeat(est)}${'<span style="opacity:.25">⭐</span>'.repeat(3 - est)}</div>
+      <span class="grande">${puntos_} / ${n}</span><h3 tabindex="-1">${msg}</h3>
+      <p>Tu mejor marca: <strong>${J.mejorQuiz} / ${n}</strong></p>
+      <div class="acciones" style="justify-content:center"><button class="btn" id="q-otra">↻ Intentar de nuevo</button>
+      <button class="btn btn-sec" data-ir="siguiente">Ir al juego →</button></div></div>`;
+    $('#q-otra', quiz).addEventListener('click', () => { qi = 0; puntos_ = 0; racha = 0; pintarPregunta(); });
+    $('h3', quiz).focus();
+    if (pct === 1) { logro('quiz-perfecto'); confeti(120); }
+    pintarCierre();
+    anunciar(`Resultado: ${puntos_} de ${n}`);
+  }
+  if (quiz && QUIZ.length) pintarPregunta();
+
+  /* ==================== GLOSARIO ==================== */
+  const items = $$('#glosario > div');
+  $('#buscar-glosario')?.addEventListener('input', e => {
+    const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const q = norm(e.target.value.trim()); let vis = 0;
+    items.forEach(d => { const m = norm(d.textContent).includes(q); d.hidden = !m; vis += m; });
+    $('#glosario-vacio').hidden = vis > 0;
+  });
+
+  /* ==================== MEDALLA Y CONTRAPORTADA ==================== */
+  function pintarMedalla() {
+    const m = $('#medalla'); if (!m) return;
+    const r = rango(), conseguidos = Object.keys(LOGROS).filter(k => J.logros[k]).length;
+    const sig = RANGOS.find(x => x[0] > J.estrellas);
+    m.innerHTML = `<div class="medalla-cabeza"><span class="grande" aria-hidden="true">${r[1]}</span>
+      <div><div>Tienes <b>${J.estrellas} ⭐</b> · Rango <b class="m-rango"></b></div>
+      <div class="m-sig"></div><div>Logros: <b>${conseguidos} / ${Object.keys(LOGROS).length}</b></div></div></div>
+      <ul class="logros"></ul>`;
+    $('.m-rango', m).textContent = r[2];
+    $('.m-sig', m).textContent = sig ? `Te faltan ${sig[0] - J.estrellas} ⭐ para ser ${sig[2]} ${sig[1]}` : '¡Llegaste al rango máximo! 👑';
+    const ul = $('.logros', m);
+    Object.entries(LOGROS).forEach(([k, [e, t]]) => {
+      const li = document.createElement('li'); if (!J.logros[k]) li.className = 'bloqueado';
+      li.innerHTML = '<span class="e" aria-hidden="true"></span><span></span>';
+      li.firstChild.textContent = J.logros[k] ? e : '🔒'; li.lastChild.textContent = t;
+      ul.appendChild(li);
+    });
+  }
+  /* Contraportada: resultados del quiz y del juego */
+  function pintarCierre() {
+    const q = $('#cierre-quiz'), g = $('#cierre-juego'), n = QUIZ.length;
+    if (q && J.ultimoQuiz !== null && J.ultimoQuiz !== undefined) {
+      const est = J.ultimoQuiz === n ? 3 : J.ultimoQuiz / n >= .6 ? 2 : 1;
+      q.textContent = `${J.ultimoQuiz} de ${n} aciertos ${'⭐'.repeat(est)} · Mejor marca: ${J.mejorQuiz} / ${n}`;
+    }
+    if (g && J.juego) g.textContent = J.juego;
+  }
+  pintarMedalla(); pintarCierre();
+  $('#reiniciar')?.addEventListener('click', () => {
+    if (!confirm('¿Borrar tus estrellas y logros de esta página y empezar de nuevo?')) return;
+    try { localStorage.removeItem(CLAVE); } catch (_) {}
+    location.href = location.pathname;
+  });
+
+  /* ==================== COMPARTIR ==================== */
+  $('#compartir')?.addEventListener('click', async e => {
+    e.preventDefault();
+    const url = location.origin + location.pathname, titulo = document.querySelector('meta[property="og:title"]').content;
+    if (navigator.share) { try { await navigator.share({ title: titulo, url }); } catch (_) {} }
+    else location.href = 'https://wa.me/?text=' + encodeURIComponent(titulo + ' ' + url);
+  });
+
+  /* Arranque: respeta #número en la URL */
+  const h = parseInt(location.hash.slice(1), 10);
+  ir(h > 1 ? h - 1 : 0, false, true);
+})();
+</script>
+<script>
+/* CONTENIDO:INICIO extras-js — simulador del «Laboratorio de caídas» */
+(() => {
+  const sim = document.getElementById('sim'); if (!sim) return;
+  const hIn = document.getElementById('sim-h'), tOut = document.getElementById('sim-t'), vOut = document.getElementById('sim-v'),
+        kOut = document.getElementById('sim-k'), bola = document.getElementById('sim-bola'), btn = document.getElementById('sim-soltar'),
+        reloj = document.getElementById('sim-reloj');
+  let g = 9.8, anim = null;
+  const fmt = (x, d) => x.toLocaleString('es', { minimumFractionDigits: d, maximumFractionDigits: d });
+  function calcular() {
+    const h = +hIn.value, t = Math.sqrt(2 * h / g), v = Math.sqrt(2 * g * h);
+    tOut.textContent = fmt(t, 2) + ' s';
+    vOut.textContent = fmt(v, 1) + ' m/s';
+    kOut.textContent = '≈ ' + fmt(v * 3.6, 0) + ' km/h';
+  }
+  function reiniciar() { cancelAnimationFrame(anim); bola.style.transform = ''; reloj.textContent = fmt(0, 2) + ' s'; }
+  sim.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => {
+    g = parseFloat(b.dataset.g);
+    sim.querySelectorAll('[data-g]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    calcular(); reiniciar();
+    window.ganarEstrella('planeta-' + b.dataset.nombre, 1, b);
+  }));
+  hIn.addEventListener('input', () => { calcular(); reiniciar(); });
+  btn.addEventListener('click', () => {
+    reiniciar();
+    const h = +hIn.value, T = Math.sqrt(2 * h / g), t0 = performance.now();
+    const recorrido = bola.parentElement.clientHeight - bola.offsetHeight - 14;
+    const paso = ahora => {
+      const t = Math.min((ahora - t0) / 1000, T);
+      bola.style.transform = `translateY(${recorrido * (t / T) ** 2}px)`;
+      reloj.textContent = fmt(t, 2) + ' s';
+      if (t < T) anim = requestAnimationFrame(paso);
+      else window.ganarEstrella('soltar', 1, btn);
+    };
+    anim = requestAnimationFrame(paso);
+  });
+  calcular();
+})();
+/* CONTENIDO:FIN extras-js */
+</script>
+</body>
+</html>

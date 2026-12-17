@@ -1,2 +1,3 @@
 # Páginas publicadas: fecha | título | diseño | nivel | edad | láminas | enlace
 2026-12-16 10:25 | Conquista de México | Historia | experto | 13 años | 12 láminas | https://conquista-de-mexico-2014.surge.sh/
+2026-12-17 16:54 | Caída libre | Física | experto | 13 años | 12 láminas | https://caida-libre-4060.surge.sh/
