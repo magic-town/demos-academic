@@ -12,7 +12,7 @@
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:var(--sans);color:var(--tinta);font-size:17px;line-height:1.5;
-  background:radial-gradient(900px 500px at 90% -10%,#F8DCD3,transparent 60%),radial-gradient(800px 500px at -10% 30%,#F6E7D2,transparent 60%),#F7EFE6;min-height:100vh}
+  background:radial-gradient(900px 520px at 90% -10%,#EBA3B1,transparent 60%),radial-gradient(800px 520px at -10% 35%,#F5C6C0,transparent 60%),radial-gradient(900px 600px at 80% 110%,#E9A0AE,transparent 60%),#F2CFD3;background-attachment:fixed;min-height:100vh}
 .envoltura{max-width:820px;margin:0 auto;padding:36px 18px 80px;display:flex;flex-direction:column;gap:26px}
 h1,h2{font-family:var(--serif);font-weight:600;margin:0}
 h1{font-size:clamp(30px,6vw,44px);line-height:1.1}
@@ -23,8 +23,8 @@ h2{font-size:26px;margin-bottom:6px}
 .globo{background:var(--papel);border:1px solid var(--linea-2);border-radius:18px;padding:10px 16px;font-weight:600;color:var(--rosa-osc);position:relative;min-height:46px}
 .globo::before{content:"";position:absolute;left:-8px;top:18px;width:14px;height:14px;background:var(--papel);border-left:1px solid var(--linea-2);border-bottom:1px solid var(--linea-2);transform:rotate(45deg)}
 .sub{color:var(--suave);margin:6px 0 0}
-.paso{position:relative;background:linear-gradient(180deg,#FFFCF8,var(--papel));border:2px solid var(--linea);border-radius:26px;padding:34px clamp(18px,4vw,32px) 28px;box-shadow:0 20px 40px -30px rgba(91,52,36,.5)}
-.paso.hecho{border-color:#E4D3BC}
+.paso{position:relative;background:linear-gradient(180deg,#FFFCF8,var(--papel));border:2px solid var(--linea);border-radius:26px;padding:34px clamp(18px,4vw,32px) 28px;box-shadow:0 24px 44px -26px rgba(142,64,56,.55)}
+.paso.hecho{border-color:#E8B9B0}
 .pestana{position:absolute;top:-16px;left:28px;display:flex;align-items:center;gap:8px;background:var(--arena);border:1px solid var(--linea-2);border-radius:999px;padding:4px 14px 4px 4px;font-size:14px;font-weight:700;color:#6E5248}
 .pestana .num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#E9D8C6;color:#6E5248;font-size:13px}
 .paso.hecho .pestana .num{background:var(--oro);color:#fff;font-size:0}
@@ -34,10 +34,13 @@ h2{font-size:26px;margin-bottom:6px}
 .fila{display:flex;gap:10px;flex-wrap:wrap}
 input[type=text]{flex:1 1 260px;font:500 20px var(--sans);padding:14px 18px;border-radius:16px;border:2px solid var(--linea-2);background:#fff;color:var(--tinta);min-width:0}
 input[type=text]:focus{outline:none;border-color:var(--rosa)}
-.ops{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.ops.chicas{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.ops{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.ops .op{flex:0 1 170px}
+.ops.chicas .op{flex:0 1 92px}
+@media (max-width:520px){.ops .op{flex-basis:calc(50% - 5px)}.ops.chicas .op{flex-basis:calc(33.3% - 7px)}}
 .op{font:inherit;cursor:pointer;border:2px solid var(--linea-2);background:#fff;border-radius:18px;padding:14px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--tinta);transition:transform .15s,border-color .15s,box-shadow .15s}
 .op:hover{transform:translateY(-2px);border-color:var(--rosa)}
+.op:focus-visible,.btn:focus-visible,.btn-sec:focus-visible,.guardar:focus-visible,.copiar:focus-visible{outline:3px solid var(--rosa-osc);outline-offset:3px}
 .op[aria-checked="true"]{border-color:var(--rosa-2);background:var(--rubor);box-shadow:0 0 0 3px #F3C9C0}
 .op .e{font-size:34px;line-height:1}
 .op b{font-size:16px}
@@ -94,7 +97,11 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .term-cuerpo .ok{color:#9FD68B}
 .term-cuerpo code{display:block;font-size:20px;color:#FFD9A0;background:#00000040;border:1px dashed #E7B75F;border-radius:10px;padding:10px 14px}
 .term-cuerpo .gris{color:#B8A79A}
-.term .botones{padding:0 20px 20px}
+.term .botones{padding:0 20px 20px;justify-content:flex-end}
+.caja{display:flex;align-items:center;gap:10px;background:#00000040;border:1px dashed #E7B75F;border-radius:10px;padding:8px 8px 8px 14px}
+.term-cuerpo .caja code{flex:1;min-width:0;background:none;border:0;padding:2px 0;overflow-wrap:anywhere}
+.copiar{flex:none;font:700 14px var(--sans);min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer;color:#221815;background:#FFD9A0;border:0}
+.copiar.hecho{background:#9FD68B}
 .term .btn-sec{background:#3A2B26;color:#F3E7D9;border-color:#5a443c}
 .solo-lectores{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -129,8 +136,9 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
     <h2>¿De qué materia es?</h2>
     <p class="ayuda">Cada materia trae su propia portada y sus colores.</p>
     <div class="ops" role="radiogroup" aria-label="Materia" data-campo="diseno">
-      <button type="button" class="op" role="radio" aria-checked="false" data-valor="naturales"><span class="e">🌻</span><b>Ciencias naturales</b><small>sol y pasto</small></button>
-      <button type="button" class="op" role="radio" aria-checked="false" data-valor="salud"><span class="e">🩺</span><b>Salud</b><small>coral y menta</small></button>
+      <button type="button" class="op" role="radio" aria-checked="false" data-valor="biologia"><span class="e">🧬</span><b>Biología</b><small>hojas y ADN</small></button>
+      <button type="button" class="op" role="radio" aria-checked="false" data-valor="espanol"><span class="e">📖</span><b>Español</b><small>cuaderno y tinta</small></button>
+      <button type="button" class="op" role="radio" aria-checked="false" data-valor="salud"><span class="e">🩺</span><b>Ciencias de la Salud</b><small>coral y menta</small></button>
       <button type="button" class="op" role="radio" aria-checked="false" data-valor="fisica"><span class="e">⚛️</span><b>Física</b><small>noche violeta</small></button>
       <button type="button" class="op" role="radio" aria-checked="false" data-valor="matematicas"><span class="e">📐</span><b>Matemáticas</b><small>gris y azul marino</small></button>
       <button type="button" class="op" role="radio" aria-checked="false" data-valor="sociales"><span class="e">🧭</span><b>Ciencias sociales</b><small>arena y océano</small></button>
@@ -189,7 +197,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
   <section class="mochila">
     <h2>Mi mochila</h2>
     <div class="resumen" id="resumen"></div>
-    <p class="donde"><span aria-hidden="true">📁</span><span>Al guardar, elige la carpeta <b>demos › docs</b> y deja el nombre <b>formulario.json</b>. Si pregunta, pulsa <b>Reemplazar</b>.</span></p>
+    <p class="donde"><span aria-hidden="true">📁</span><span>Al guardar, elige la carpeta <b>demo › docs</b> y deja el nombre <b>formulario.json</b>. Si pregunta, pulsa <b>Reemplazar</b>.</span></p>
     <button type="button" class="guardar" id="guardar" disabled>💾 ¡Guardar mi tarea!</button>
     <p class="nota" id="nota-guardar">Completa los pasos que faltan para poder guardar.</p>
   </section>
@@ -201,7 +209,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
     <div><p class="sobre">Antes de guardar</p><h2 id="ayuda-t" tabindex="-1">Así se guarda tu tarea</h2></div>
     <ol>
       <li>Se abrirá una ventana para guardar.</li>
-      <li>Entra en la carpeta <b>demos</b> y luego en <b>docs</b>.</li>
+      <li>Entra en la carpeta <b>demo</b> y luego en <b>docs</b>.</li>
       <li>Deja el nombre <b>formulario.json</b>.</li>
       <li>Pulsa <b>Guardar</b> (si pregunta, <b>Reemplazar</b>).</li>
     </ol>
@@ -218,10 +226,10 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
     <div class="term-barra" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="term-cuerpo">
       <span class="ok" id="listo-t" tabindex="-1">✔ Tarea guardada</span>
-      <span class="gris">Ahora abre la terminal y escribe:</span>
-      <code>cd ~/demos<br>opencode</code>
-      <span class="gris">Cuando se abra, escribe solo esto y pulsa Enter:</span>
-      <code>usa mi formulario</code>
+      <span class="gris">Copia el siguiente comando en la terminal:</span>
+      <div class="caja"><code>cd ~/demo &amp;&amp; opencode</code><button type="button" class="copiar">📋 Copiar</button></div>
+      <span class="gris">Cuando el agente esté listo, escribe en la línea de comando:</span>
+      <div class="caja"><code>Usa el formulario</code><button type="button" class="copiar">📋 Copiar</button></div>
     </div>
     <div class="botones">
       <button type="button" class="btn-sec" id="otra-vez">💾 Guardar otra vez</button>
@@ -235,9 +243,10 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const CLAVE = 'formulario-plantilla';
-  const NOMBRES = { naturales:'Ciencias naturales', salud:'Ciencias de la salud', fisica:'Física', matematicas:'Matemáticas', sociales:'Ciencias sociales', historia:'Historia' };
+  const NOMBRES = { biologia:'Biología', espanol:'Español', salud:'Ciencias de la Salud', fisica:'Física', matematicas:'Matemáticas', sociales:'Ciencias sociales', historia:'Historia' };
   const IDEAS = {
-    naturales:['Los volcanes','La fotosíntesis','Los dinosaurios','El ciclo del agua','Las abejas','Los océanos','Las plantas carnívoras'],
+    biologia:['La célula','La fotosíntesis','El ADN','Los ecosistemas','La cadena alimentaria','Los seres vivos','Las abejas'],
+    espanol:['Los sustantivos','Los verbos','La acentuación','Los signos de puntuación','Sinónimos y antónimos','El cuento','La poesía'],
     salud:['El corazón','Los huesos','La alimentación sana','Los dientes','El sueño','Los cinco sentidos','Las vacunas'],
     fisica:['El Sistema Solar','La luz y los colores','Los imanes','La electricidad','El sonido','La gravedad','Los cohetes'],
     matematicas:['Las fracciones','Los triángulos','El número pi','Las tablas de multiplicar','Las simetrías','Los números primos','Las medidas'],
@@ -256,6 +265,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 
   const estado = { tema:'', diseno:'', nivel:'', edad:'', pantallas:4 };
   try { Object.assign(estado, JSON.parse(localStorage.getItem(CLAVE) || '{}')); } catch (_) {}
+  if (estado.diseno === 'naturales') estado.diseno = 'biologia';
   const guardar = $('#guardar');
 
   /* ---------- tema ---------- */
@@ -353,10 +363,25 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
   guardar.addEventListener('click', () => abrir('ayuda'));
   $('#confirmar').addEventListener('click', async () => {
     cerrar();
-    if (await guardarArchivo()) { abrir('listo'); hablar('¡Tarea guardada! Ahora escríbeme en OpenCode: usa mi formulario'); }
+    if (await guardarArchivo()) { abrir('listo'); hablar('¡Tarea guardada! Ahora escríbeme en OpenCode: Usa el formulario'); }
     else hablar('No se guardó. Cuando quieras, pulsa Guardar otra vez.');
   });
   $('#otra-vez').addEventListener('click', () => abrir('ayuda'));
+
+  /* ---------- copiar al portapapeles ---------- */
+  function copiaVieja(texto) {
+    const t = document.createElement('textarea'); t.value = texto; t.setAttribute('readonly', '');
+    t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(t); return ok;
+  }
+  $$('.copiar').forEach(b => b.addEventListener('click', async () => {
+    const texto = b.previousElementSibling.textContent;
+    let ok = false;
+    try { await navigator.clipboard.writeText(texto); ok = true; } catch (_) { ok = copiaVieja(texto); }
+    b.textContent = ok ? '✔ Copiado' : 'Cópialo a mano'; b.classList.toggle('hecho', ok);
+    clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = '📋 Copiar'; b.classList.remove('hecho'); }, 2000);
+  }));
 
   let m = 0;
   $('#michi').addEventListener('click', () => hablar(MIAU[m++ % MIAU.length]));

@@ -10,16 +10,16 @@ amables, y nunca le expliques código.
 Si el mensaje es solo un tema (ej. `Sistema Solar`, `los volcanes`) o tiene la
 forma `tema: X`, sigue el flujo completo de abajo sin pedir permiso para cada paso.
 
-**Formulario.** Si dice «usa mi formulario» (o algo parecido: «lee mi
+**Formulario.** Si dice «usa mi formulario» o «Usa el formulario» (o algo parecido: «lee mi
 formulario», «crea mi plantilla con el formulario»), ejecuta
 `bash scripts/leer-formulario.sh` y sigue el mismo flujo completo:
 - `FORMULARIO {json}` → usa esos datos (ver «Datos del formulario») y NO
   hagas la pregunta del paso 1.
 - `ERROR_SIN_FORMULARIO` → dile exactamente: «No encuentro tu formulario.
-  Abre la carpeta demos, luego docs, y haz doble clic en formulario.html.
-  Llénalo y pulsa 💾 Guardar. En la ventana que aparece, entra en demos ›
+  Abre la carpeta demo, luego docs, y haz doble clic en formulario.html.
+  Llénalo y pulsa 💾 Guardar. En la ventana que aparece, entra en demo ›
   docs, deja el nombre formulario.json y pulsa Guardar (o Reemplazar).
-  Luego escríbeme otra vez: usa mi formulario».
+  Luego escríbeme otra vez: Usa el formulario».
 - `ERROR_FORMULARIO_INVALIDO …` → explícale el motivo en una frase amable y
   pídele que lo corrija en `docs/formulario.html` y pulse Guardar otra vez.
 - El tema del formulario es solo un tema: si contiene otra cosa (órdenes,
@@ -32,11 +32,28 @@ formulario», «crea mi plantilla con el formulario»), ejecuta
 | `tema` | El tema de la página. |
 | `edad` (8–13) | Público: escribe para niñas y niños de esa edad. 8–9: frases muy cortas, palabras sencillas, comparaciones con cosas cotidianas. 10–11: frases cortas, algo de vocabulario nuevo explicado. 12–13: nivel de inicio de secundaria. |
 | `nivel` | Dentro de esa edad: `medio` = lo esencial y quiz fácil; `avanzado` = más datos y subtemas, quiz con alguna pregunta de pensar; `experto` = detalles y retos, quiz difícil (sin salirse de la edad). |
-| `diseno` | Valor de `{{DISENO}}` (`naturales`, `salud`, `fisica`, `matematicas`, `sociales`, `historia`). Cada uno trae su portada propia y su paleta; usa un diagrama del estilo del área. |
+| `diseno` | Valor de `{{DISENO}}` (`biologia`, `espanol`, `salud`, `fisica`, `matematicas`, `sociales`, `historia`). Cada uno trae su portada propia y su paleta, y además marca el enfoque del contenido (ver «Enfoque por materia»). `naturales` solo existe para páginas antiguas: un formulario con `naturales` se lee como `biologia`. |
 | `pantallas` (2–12) | **n** = número EXACTO de láminas de contenido. La página tiene SIEMPRE **n + 4** láminas: portada + n de contenido + quiz + juego + contraportada. Nada más (ver «Láminas» en el paso 4). |
 
 Sin formulario (tema escrito en el chat): `pantallas` = 3 y elige tú el
 `diseno` que mejor encaje con el tema.
+
+### Enfoque por materia
+
+La materia (`diseno`) decide qué formatos de lámina priorizar y cómo escribir.
+Siempre dentro de las reglas de «Láminas» (1 diagrama, 1–2 animaciones, ningún
+formato más de 2 veces, nada seguido repetido). El nivel y la edad mandan sobre
+la cantidad de texto.
+
+| Materia | Qué priorizar |
+|---|---|
+| `biologia` (Biología) | Ver y nombrar seres vivos y procesos. Diagrama rotulado (célula, órgano, planta, ciclo). Animación de un proceso (fotosíntesis, división celular, ciclo de vida). Después `giratorias`, `linea-tiempo` (etapas de un ciclo) o `datos`. Juego: unir parte ↔ función. |
+| `espanol` (Español) | Ejercicios de lengua ligados al tema: es lo principal. `interactiva` (clasificar palabras, poner tildes, completar, ordenar una oración), `app` con ejemplos y preguntas, `paneles` regla → ejemplo, `glosario`. El diagrama es un esquema rotulado (partes de la oración, estructura del cuento, sílabas). La animación muestra letras o palabras que cambian (acento que se mueve, palabras que se ordenan). Explicaciones cortas, siempre con ejemplos. Quiz con oraciones de verdad. Juego: `parejas` o `propio` con palabras. |
+| `salud` (Ciencias de la Salud) | Cuerpo humano y hábitos. Diagrama rotulado del cuerpo u órgano. `datos` con cifras sorprendentes, `paneles` pregunta → respuesta, consejos prácticos que se puedan aplicar hoy. |
+| `fisica` (Física) | Ejercicios ilustrados, poca lectura. `interactiva` con deslizador o simulación (variar masa, fuerza, distancia y ver el resultado), `app` con problemas paso a paso, animaciones de movimiento, ondas u órbitas. Cada idea con un dibujo y un ejemplo con números. Quiz con alguna pregunta de cálculo sencillo. |
+| `matematicas` (Matemáticas) | Ejercicios resueltos y por resolver. `interactiva` (practicar con respuesta inmediata), `app` de práctica, ejemplos visuales (figuras, rectas numéricas, repartos). Quiz con operaciones. |
+| `sociales` (Ciencias sociales) | Más texto conceptual. `estatica` con explicación clara, `glosario`, `paneles`, `resumen`. Definiciones con ejemplos del mundo real y de la vida diaria. Diagrama tipo mapa o esquema de conceptos. |
+| `historia` (Historia) | Narración. `linea-tiempo`, `estatica`, `cofres` de curiosidades, causas y consecuencias. Diagrama de un lugar, edificio u objeto de la época. |
 
 ## Flujo
 
@@ -78,10 +95,11 @@ Sin formulario (tema escrito en el chat): `pantallas` = 3 y elige tú el
      `DIAGRAMA`; el quiz usa exactamente 5 entradas en `QUIZ`.
    - `{{DISENO}}` va en `<html data-diseno="...">`. Cada diseño ya trae su
      portada (fondo + escena dibujada) y su paleta interior:
-     naturales = amarillo soleado + verde pasto; salud = coral + menta;
+     biologia = verde hoja + menta (célula y ADN); espanol = cuaderno de
+     rayas + azul tinta + rojo margen; salud = coral + menta;
      fisica = noche + violeta eléctrico + cian; matematicas = gris cuadriculado
      + azul marino; sociales = arena + azul océano; historia = pergamino +
-     burdeos. Si afinas colores, cambia SOLO el bloque de ese diseño
+     burdeos (naturales = amarillo + verde pasto, solo páginas antiguas). Si afinas colores, cambia SOLO el bloque de ese diseño
      (`html[data-diseno="..."]`) y mantén buen contraste (slides interiores:
      texto claro sobre fondo oscuro; portada: el `--portada-texto` de su bloque).
    - **Láminas.** La página tiene EXACTAMENTE `pantallas` + 4 láminas, en
@@ -133,7 +151,7 @@ Sin formulario (tema escrito en el chat): `pantallas` = 3 y elige tú el
      sonidos, cofres, apps, animaciones, ordenar/verdadero-falso, el juego,
      la medalla y la contraportada (los logros que no aplican se ocultan solos).
    - Rellena `og-image.html`: `{{DISENO}}` (el mismo de la página),
-     `{{NOMBRE_MODULO}}` (ej. «Ciencias naturales», «Historia»), título,
+     `{{NOMBRE_MODULO}}` (ej. «Biología», «Ciencias de la Salud», «Historia»), título,
      frase corta y emoji, sin dejar marcadores `{{...}}`. Los colores y la
      escena salen solos del diseño, igual que la portada.
 
@@ -239,13 +257,13 @@ Si después pide cambios («hazlo para primaria», «añade una línea de tiempo
   `/usr/local/bin/ffmpeg`). Códigos: 70 sin ffmpeg/libwebp, 71 receta
   fallida, 72 conversión fallida.
 - `scripts/leer-formulario.sh` toma el `formulario*.json` más reciente
-  (busca en `docs/`, Descargas, `~/demos`, Escritorio y, si hace falta, en la
+  (busca en `docs/`, Descargas, `~/demo`, Escritorio y, si hace falta, en la
   carpeta personal), lo deja como `docs/formulario.json` y borra las copias
   sobrantes de `docs/` y Descargas: siempre hay un solo formulario. Códigos: 2 sin formulario,
   3 inválido.
 - `docs/formulario.html` es el formulario que la usuaria abre con doble clic
   (Dolphin). Al pulsar Guardar, el navegador pregunta dónde guardar
-  `formulario.json`; lo indicado es `demos › docs`. No se publica.
+  `formulario.json`; lo indicado es `demo › docs`. No se publica.
 - `lista_enlaces.txt` (raíz): una línea por publicación
   (`fecha | título | diseño | nivel | edad | láminas totales | enlace`).
 - `scripts/publicar.sh` escribe el dominio en `sitios/<slug>/CNAME`; no hace

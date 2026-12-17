@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Lee el formulario que la usuaria guardó con docs/formulario.html.
 # Uso: bash scripts/leer-formulario.sh
-# Toma el formulario*.json más reciente (docs/, Descargas, ~/demos, Escritorio y,
+# Toma el formulario*.json más reciente (docs/, Descargas, ~/demo, Escritorio y,
 # si hace falta, la carpeta personal), lo deja como docs/formulario.json y borra
 # las copias sobrantes de docs/ y Descargas: siempre hay un solo formulario.
 # Salida: "FORMULARIO {json}" (código 0)
@@ -14,7 +14,7 @@ command -v node >/dev/null 2>&1 || { echo "ERROR: falta Node.js"; exit 10; }
 
 descargas=()
 for d in "$HOME/Descargas" "$HOME/Downloads"; do [[ -d "$d" ]] && descargas+=("$d"); done
-lugares=("$docs" "${descargas[@]}" "$HOME/demos" "$HOME/Escritorio" "$HOME/Desktop")
+lugares=("$docs" "${descargas[@]}" "$HOME/demo" "$HOME/demos" "$HOME/Escritorio" "$HOME/Desktop")
 
 buscar() {  # imprime "epoch ruta" de cada formulario*.json
   find "$@" -maxdepth "${PROF:-1}" -type f -iname 'formulario*.json' -printf '%T@ %p\n' 2>/dev/null
@@ -41,7 +41,8 @@ const mal = m => { console.log("ERROR_FORMULARIO_INVALIDO " + m); process.exit(3
 let d;
 try { d = JSON.parse(fs.readFileSync(archivo, "utf8")); } catch (_) { mal("el archivo no se puede leer (guárdalo otra vez desde el formulario)"); }
 if (!d || d.tipo !== "formulario-plantilla") mal("no es un formulario de esta carpeta");
-const DIS = { naturales: "Ciencias naturales", salud: "Ciencias de la salud", fisica: "Física", matematicas: "Matemáticas", sociales: "Ciencias sociales", historia: "Historia" };
+const DIS = { biologia: "Biología", espanol: "Español", salud: "Ciencias de la Salud", fisica: "Física", matematicas: "Matemáticas", sociales: "Ciencias sociales", historia: "Historia" };
+if (d.diseno === "naturales") d.diseno = "biologia";
 const tema = String(d.tema || "").replace(/\s+/g, " ").trim();
 if (!tema) mal("falta el tema");
 if (tema.length > 80) mal("el tema es muy largo (máximo 80 letras)");

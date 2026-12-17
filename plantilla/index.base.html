@@ -5,7 +5,8 @@
   Cómo usarla (lo hace el agente, ver AGENTS.md):
    1. Copiar este archivo a sitios/<slug>/index.html.
    2. Reemplazar TODOS los marcadores (palabras en MAYÚSCULAS entre dobles llaves).
-      DISENO es uno de: naturales, salud, fisica, matematicas, sociales, historia.
+      DISENO es uno de: biologia, espanol, salud, fisica, matematicas, sociales, historia
+      (naturales sigue funcionando para páginas antiguas).
    3. Rellenar cada bloque entre <!- - CONTENIDO:INICIO x - -> y <!- - CONTENIDO:FIN x - ->
       (repetir los elementos de ejemplo tantas veces como se indique).
       La página tiene SIEMPRE n + 4 láminas: portada + n láminas de contenido + quiz + juego +
@@ -122,6 +123,34 @@ html[data-diseno="sociales"]{
   --c-fondo-2:#154a6b;
   --c-texto-suave:#cfe3ef;
   --c-patron:none;
+}
+/* ---- PALETA biologia ---- */
+html[data-diseno="biologia"]{
+  --portada-fondo:linear-gradient(180deg,#d9f7c8 0%,#bff0d0 55%,#e6fbf0 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Cg transform='translate(930 170)'%3E %3Cellipse rx='105' ry='80' fill='%23c8f2b8' stroke='%232f8a4a' stroke-width='7'/%3E %3Ccircle cx='-10' cy='5' r='30' fill='%237a5bd6' opacity='.85'/%3E%3Ccircle cx='-14' cy='0' r='10' fill='%233d2a8a'/%3E %3Cellipse cx='50' cy='-30' rx='22' ry='10' fill='%23ff9f5a'/%3E%3Cellipse cx='55' cy='35' rx='20' ry='9' fill='%23ff9f5a'/%3E %3Ccircle cx='-60' cy='-30' r='7' fill='%232f8a4a'/%3E%3Ccircle cx='-55' cy='40' r='6' fill='%232f8a4a'/%3E%3C/g%3E %3Cg fill='none' stroke-width='7' stroke-linecap='round'%3E %3Cpath d='M230 40 C290 90 170 140 230 190 S170 290 230 340' stroke='%232f8a4a'/%3E %3Cpath d='M230 40 C170 90 290 140 230 190 S290 290 230 340' stroke='%231fb59a'/%3E%3C/g%3E %3Cg stroke='%237fbf8f' stroke-width='5'%3E%3Cpath d='M215 65h30M202 115h56M215 165h30M202 215h56M215 265h30M202 315h56'/%3E%3C/g%3E %3Cpath d='M0 450 Q300 380 600 450 T1200 430 V600 H0Z' fill='%239ee6b0'/%3E %3Cpath d='M0 520 Q320 460 650 520 T1200 500 V600 H0Z' fill='%235cc67e'/%3E %3Cpath d='M0 565 Q400 530 800 565 T1200 555 V600 H0Z' fill='%232f8a4a'/%3E %3Cg fill='%232f8a4a'%3E%3Cpath d='M300 480c-40-50-10-110 30-130 10 50 10 100-30 130z'/%3E%3Cpath d='M860 470c50-40 100-30 120-10-40 20-80 30-120 10z'/%3E%3C/g%3E %3Cpath d='M330 350 L300 480' stroke='%231d5e31' stroke-width='4'/%3E %3C/svg%3E");
+  --portada-texto:#123d24;
+  --portada-btn:#2f8a4a;
+  --portada-btn-texto:#ffffff;
+  --c-primario:#6fd391;
+  --c-acento:#ffd166;
+  --c-fondo:#0d2a20;
+  --c-fondo-2:#17493a;
+  --c-texto-suave:#cdeedd;
+  --c-patron:none;
+}
+/* ---- PALETA espanol ---- */
+html[data-diseno="espanol"]{
+  --portada-fondo:linear-gradient(180deg,#fffaf0 0%,#fdf3dc 100%);
+  --portada-escena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'%3E %3Cg stroke='%23a9c3e8' stroke-width='2'%3E%3Cpath d='M0 60H1200M0 110H1200M0 160H1200M0 210H1200M0 260H1200M0 310H1200M0 360H1200M0 410H1200M0 460H1200'/%3E%3C/g%3E %3Cpath d='M110 0V600' stroke='%23e0566b' stroke-width='4'/%3E %3Cg font-family='Georgia,serif' font-weight='bold' fill='%231e3f8a'%3E %3Ctext x='150' y='200' font-size='110'%3EAa%3C/text%3E%3Ctext x='190' y='330' font-size='90' fill='%23e0566b'%3E%C3%B1%3C/text%3E %3Ctext x='900' y='190' font-size='100'%3E%C2%BF%3F%3C/text%3E%3Ctext x='1020' y='300' font-size='80' fill='%23e0566b'%3E%C2%A1%21%3C/text%3E%3C/g%3E %3Cg transform='translate(900 440) scale(.8)'%3E %3Cpath d='M-230 40 Q-120 -10 0 30 Q120 -10 230 40 V100 Q120 60 0 100 Q-120 60 -230 100Z' fill='%23ffffff' stroke='%231e3f8a' stroke-width='6'/%3E %3Cpath d='M0 30V100' stroke='%231e3f8a' stroke-width='5'/%3E %3Cg fill='none' stroke='%23a9c3e8' stroke-width='4'%3E%3Cpath d='M-190 55 Q-110 30 -30 52M-190 75 Q-110 50 -30 72M30 52 Q110 30 190 55M30 72 Q110 50 190 75'/%3E%3C/g%3E%3C/g%3E %3Cg transform='translate(1090 470) rotate(25) scale(.7)'%3E%3Crect x='-12' y='-110' width='24' height='170' rx='6' fill='%231e3f8a'/%3E%3Cpath d='M-12 60 L0 95 L12 60Z' fill='%23e9c46a'/%3E%3Crect x='-12' y='-110' width='24' height='26' fill='%23e0566b'/%3E%3C/g%3E %3Crect x='0' y='560' width='1200' height='40' fill='%231e3f8a'/%3E %3C/svg%3E");
+  --portada-texto:#14275c;
+  --portada-btn:#1e3f8a;
+  --portada-btn-texto:#ffffff;
+  --c-primario:#8fb0ff;
+  --c-acento:#ff8a9b;
+  --c-fondo:#101d42;
+  --c-fondo-2:#1e3370;
+  --c-texto-suave:#d3dcf3;
+  --c-patron:linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/100% 34px;
 }
 /* ---- PALETA historia ---- */
 html[data-diseno="historia"]{
